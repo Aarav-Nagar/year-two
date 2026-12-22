@@ -2,7 +2,7 @@
 
 **A college aid offer looks like one number, but it covers one year.** Year Two shows what each offer costs over the whole degree, what happens if a scholarship ends, and what would have to change for the cheaper offer to become the more expensive one.
 
-**Try it: https://aarav-nagar.github.io/year-two/**
+**Try it: https://aarav-nagar.github.io/year-two/** · [Watch the 2:36 demo](https://youtu.be/KtiVbVt3n4o)
 
 ![The worked example: two invented colleges, one column of money for each of four years](screenshot.png)
 
