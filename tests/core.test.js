@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  RATES, yearly, totals, ranking, countScenarios, smallestFlips, breakEven, rateForMultiplier,
+  RATES, yearly, totals, ranking, countScenarios, smallestFlips, combinedFlip, breakEven, rateForMultiplier,
 } from '../docs/js/core.js';
 import { exampleOffers } from '../docs/js/example.js';
 
@@ -201,4 +201,53 @@ test('break-even points match a fine scan', () => {
     exact.forEach((r, i) => assert.ok(Math.abs(r - scanned[i]) < 0.0002, `seed ${seed}: ${r} vs ${scanned[i]}`));
   }
   assert.ok(found > 100, `only ${found} break-even points were compared`);
+});
+
+test('combined: losing one year of the Dean’s award flips it if prices rise a little faster', () => {
+  // grants gap (144,000 - 5,000) - 13,000 = 126,000; price gap 30,000; multiplier 4.2
+  const c = combinedFlip([quillon, brackenford], 0.03);
+  assert.deepEqual(c.lost.map((l) => [l.id, l.beforeYear]), [['q-dean', 4]]);
+  assert.equal(c.above, true);
+  assert.equal(c.winner, 1);
+  near(1 + (1 + c.rate) + (1 + c.rate) ** 2 + (1 + c.rate) ** 3, 4.2);
+  assert.ok(c.rate > 0.032 && c.rate < 0.033, String(c.rate));
+});
+
+test('combined flips match brute force', () => {
+  let compared = 0;
+  for (let seed = 1; seed <= 60; seed++) {
+    const k = 1 + (seed % 9);
+    const offer = (name, tuition, amounts) => ({ name, tuition, housing: 9000, other: 2000,
+      lines: amounts.map((amount, i) => ({ id: `${name}${i}`, type: 'grant', amount, renews: true })) });
+    const offers = [
+      offer('a', 20000 + 1000 * k, [1000 * k + (seed % 5) * 300, 200 + (seed * 53) % 900]),
+      offer('b', 20000, [500]),
+    ];
+    const rate = 0.03;
+    const nets = offers.map((o) => bruteNet(o, rate, {}));
+    const win = nets[0] < nets[1] ? 0 : 1;
+    const gap = (ends, g) => bruteNet(offers[win], g, ends) - bruteNet(offers[1 - win], g, {});
+    const dollars = (s) => offers[win].lines.reduce((n, l) => n + l.amount * (4 - s[l.id]), 0);
+    const count = (s) => offers[win].lines.filter((l) => s[l.id] < 4).length;
+    const pure = bruteStates(offers[win]).filter((s) => gap(s, rate) >= 0.5);
+    const cases = [];
+    for (const s of bruteStates(offers[win])) {
+      if (!count(s) || gap(s, rate) >= 0.5) continue;
+      if (pure.some((p) => count(p) < count(s) || (count(p) === count(s) && dollars(p) <= dollars(s)))) continue;
+      let nearest = null;
+      for (let i = 0; i <= 1500; i++) {
+        const g = i / 10000;
+        if (gap(s, g) >= 0.5 && (nearest === null || Math.abs(g - rate) < Math.abs(nearest - rate))) nearest = g;
+      }
+      if (nearest !== null) cases.push({ count: count(s), dollars: dollars(s), rate: nearest });
+    }
+    cases.sort((a, b) => a.count - b.count || a.dollars - b.dollars || Math.abs(a.rate - rate) - Math.abs(b.rate - rate));
+    const got = combinedFlip(offers, rate);
+    assert.equal(got === null, cases.length === 0, `seed ${seed}`);
+    if (!got) continue;
+    assert.deepEqual([got.lost.length, got.dollars], [cases[0].count, cases[0].dollars], `seed ${seed}`);
+    assert.ok(Math.abs(got.rate - cases[0].rate) < 0.0002, `seed ${seed}: ${got.rate} vs ${cases[0].rate}`);
+    compared++;
+  }
+  assert.ok(compared > 10, `only ${compared} compared`);
 });

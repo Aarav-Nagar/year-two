@@ -6,7 +6,7 @@
 import { firstYearPrice, renewableAwards, yearly, RATES, YEARS } from './core.js';
 import { money, short, yearWord, offerSummary } from './words.js';
 
-const DRAG_START = 6; // px before a press counts as a drag
+const PULL_START = 12; // px upward before a press counts as pulling
 const PULL_OUT = 36; // px upward before a slab comes out
 
 function el(tag, attrs = {}, ...children) {
@@ -127,7 +127,8 @@ export function buildPicture(root, offers, { onEnds, onNotice }) {
 
     const finish = (event, commitTap) => {
       if (!drag || event.pointerId !== drag.pointerId) return;
-      if (commitTap && !drag.moved) tap(drag.award, drag.year);
+      // Pressing the handle and letting go changes nothing.
+      if (commitTap && !drag.mode && !drag.handle) tap(drag.award, drag.year);
       drag.slab?.style.removeProperty('transform');
       drag.slab?.classList.remove('lifting');
       drag = null;
@@ -143,7 +144,8 @@ export function buildPicture(root, offers, { onEnds, onNotice }) {
         pointerId: event.pointerId,
         award: (slab ?? rail).dataset.award,
         year: slab ? Number(slab.dataset.year) : columnAt(event.clientX, box),
-        slab, box, x: event.clientX, y: event.clientY, moved: false, mode: null,
+        slab, box, x: event.clientX, y: event.clientY, mode: null,
+        handle: Boolean(event.target.closest('.handle')),
       };
       plate.setPointerCapture(event.pointerId);
       rails.find((r) => r.award.id === drag.award).rail.focus({ preventScroll: true, focusVisible: false });
@@ -154,12 +156,13 @@ export function buildPicture(root, offers, { onEnds, onNotice }) {
       if (!drag || event.pointerId !== drag.pointerId) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
-      if (!drag.moved) {
-        if (Math.hypot(dx, dy) < DRAG_START) return;
-        drag.moved = true;
+      if (!drag.mode) {
         // Upward with a mouse or pen lifts the slab out. Touch keeps vertical
-        // movement for scrolling.
-        drag.mode = drag.slab && event.pointerType !== 'touch' && -dy > Math.abs(dx) ? 'pull' : 'sweep';
+        // movement for scrolling. A sweep starts only on reaching another column,
+        // so a shaky tap is still a tap.
+        if (drag.slab && event.pointerType !== 'touch' && -dy >= PULL_START && -dy > Math.abs(dx)) drag.mode = 'pull';
+        else if (columnAt(event.clientX, drag.box) !== columnAt(drag.x, drag.box)) drag.mode = 'sweep';
+        else return;
       }
       if (drag.mode === 'sweep') set(drag.award, columnAt(event.clientX, drag.box));
       else {

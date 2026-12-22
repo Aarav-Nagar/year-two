@@ -69,6 +69,14 @@ export function flipSentence(offers, flip) {
     + `${offers[flip.winner].name} is then ${money(flip.gap)} cheaper.`;
 }
 
+export function combinedSentence(offers, rate, combined) {
+  const what = list(combined.lost.map((l) => `${theAward(l.name)} ends before year ${yearWord(l.beforeYear)}`));
+  return `A smaller loss is enough if prices also rise ${combined.above ? 'faster' : 'more slowly'}: `
+    + `${what} (${money(combined.dollars)} less free money) and prices rise `
+    + `${combined.above ? 'more' : 'less'} than ${percent(combined.rate, 2)} a year, not ${percent(rate)}. `
+    + `${offers[combined.winner].name} is then cheaper.`;
+}
+
 export function priceSentence(offers, points) {
   if (!points.length) {
     return 'Price increases alone do not flip it: with every award kept, the cheapest offer stays the same from 0% to 15% a year.';

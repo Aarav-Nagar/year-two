@@ -159,6 +159,43 @@ export function rateForMultiplier(s) {
   return lo;
 }
 
+// Ended awards and a different price increase together: the least free money the
+// cheapest offer can lose so that some other rate (0% to 15%) flips the ranking, when
+// the same loss does not flip it at the rate in use. Reports only losses smaller than
+// the smallest one that flips on its own, or null.
+export function combinedFlip(offers, rate) {
+  const { base, flips } = smallestFlips(offers, rate);
+  if (base.tie) return null;
+  const winner = offers[base.best];
+  const awards = renewableAwards(winner);
+  const losses = states(winner)
+    .map((ends) => {
+      const lost = awards.filter((w) => ends[w.id] < YEARS).map((w) => ({
+        id: w.id, name: w.name, beforeYear: ends[w.id] + 1, dollars: w.amount * (YEARS - ends[w.id]),
+      }));
+      return { ends, lost, dollars: lost.reduce((n, l) => n + l.dollars, 0) };
+    })
+    .filter((s) => s.lost.length && ranking(offers, rate, s.ends).nets[base.best]
+      - ranking(offers, rate, s.ends).nets[base.second] < SAME)
+    .filter((s) => !flips.length || s.lost.length < flips[0].lost.length
+      || (s.lost.length === flips[0].lost.length && s.dollars < flips[0].dollars))
+    .sort((a, b) => a.lost.length - b.lost.length || a.dollars - b.dollars);
+
+  let found = null;
+  for (const loss of losses) {
+    if (found && (loss.lost.length > found.lost.length || loss.dollars > found.dollars)) break;
+    for (const point of breakEven(offers, loss.ends)) {
+      const above = point.rate > rate;
+      const cheapest = above ? point.above : point.below;
+      if (cheapest === base.best) continue;
+      if (!found || Math.abs(point.rate - rate) < Math.abs(found.rate - rate)) {
+        found = { ...loss, rate: point.rate, above, winner: cheapest };
+      }
+    }
+  }
+  return found;
+}
+
 // Price increases at which the cheapest offer changes.
 // An offer's total is (year-one price x multiplier) - free money, so two offers tie
 // exactly when multiplier = (difference in free money) / (difference in price).

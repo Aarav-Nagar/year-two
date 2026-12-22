@@ -96,6 +96,30 @@ test.describe('on a touch screen', () => {
   });
 });
 
+test('a shaky tap is a tap, the handle alone does nothing, and combined flips show', async ({ page }) => {
+  await open(page);
+  const slab = page.locator('.slab[data-award="q-dean"][data-year="3"]');
+  await slab.scrollIntoViewIfNeeded();
+  const box = await slab.boundingBox();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 8, y - 7, { steps: 3 });
+  await page.mouse.up();
+  await expect(dean(page)).toHaveAttribute('aria-valuenow', '2');
+
+  await dean(page).scrollIntoViewIfNeeded();
+  await dean(page).locator('.handle').click();
+  await expect(dean(page)).toHaveAttribute('aria-valuenow', '2');
+
+  const combined = page.locator('#flip-list li').filter({ hasText: 'A smaller loss is enough' });
+  await expect(combined).toContainText('3.26% a year, not 3%');
+  await combined.getByRole('button').click();
+  await expect(page.locator('#rate-out')).toHaveText('3.5%');
+  await expect(dean(page)).toHaveAttribute('aria-valuenow', '3');
+  await expect(page.locator('#answer')).toContainText('Brackenford State is');
+});
+
 test('nothing overflows at 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);
