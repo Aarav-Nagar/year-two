@@ -44,7 +44,9 @@ test('the keyboard pulls an award and puts it back', async ({ page }) => {
   await page.keyboard.press('ArrowLeft');
   await expect(dean(page)).toHaveAttribute('aria-valuenow', '3');
   await expect(page.locator('#answer')).toContainText('Quillon University is $492 cheaper');
+  await expect(page.locator('.plate').first().locator('.slab.rest').nth(2)).toHaveText('$23k');
   await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.plate').first().locator('.slab.rest').nth(2)).toHaveText('$28k');
   await expect(dean(page)).toHaveAttribute('aria-valuetext', 'kept for two years, gone from year three');
   await expect(page.locator('#answer')).toHaveText(
     'With the Dean’s Scholarship gone from year three, Brackenford State is $4,508 cheaper over four years.');
@@ -134,7 +136,7 @@ test('entering offers: edit, add, remove, undo, five years, share and reopen', a
   await first.getByLabel('College name').fill('Test College');
   await first.getByLabel('Tuition and fees a year').fill('30000');
   await expect(page.locator('#answer')).toContainText('Test College is');
-  await expect(page.locator('#invented')).toContainText('figures you typed');
+  await expect(page.locator('#invented')).toContainText('invented example offers');
 
   await page.getByRole('button', { name: 'Add another offer' }).click();
   await expect(page.locator('.plate')).toHaveCount(3);
@@ -184,8 +186,21 @@ test('four offers, work-study larger than the bill, and columns that never pass 
 test('the questions print on one page', async ({ page }) => {
   await open(page);
   await expect(page.locator('#question-list')).toContainText('What exactly keeps the Dean’s Scholarship');
-  const pdf = await page.pdf({ format: 'Letter', preferCSSPageSize: true });
-  expect(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1);
+  const pages = async () => (await page.pdf({ format: 'Letter', preferCSSPageSize: true }))
+    .toString('latin1').match(/\/Type\s*\/Page[^s]/g).length;
+  expect(await pages()).toBe(1);
+
+  // the longest list: four offers, each with several awards of every kind
+  const offer = (name) => [name, 30000, 12000, 3000, [
+    ['First Scholarship', 0, 4000, 1, 4, null, 'a 3.0 college GPA'], ['Second Scholarship', 0, 3000, 1, 4, null, 'full-time enrollment'],
+    ['Third Grant', 0, 2000, 1, 4, null, ''], ['Fourth Grant', 0, 1000, 1, 4, null, 'a new aid form each year'],
+    ['Fifth Award', 0, 1000, 1, 4, null, ''], ['Welcome Award', 0, 2000, 0, 4, null, ''],
+    ['Work-study', 1, 2000, 1, 4, null, ''], ['Federal loan', 2, 5000, 1, 4, null, ''], ['Parent loan', 3, 5000, 1, 4, null, '']]];
+  const link = { v: 1, r: 0.03, y: 4, o: ['North', 'South', 'East', 'West'].map((n) => offer(`${n} College`)) };
+  await open(page, `#o=${Buffer.from(JSON.stringify(link)).toString('base64url')}`);
+  await page.reload();
+  await expect(page.locator('.plate')).toHaveCount(4);
+  expect(await pages()).toBe(1);
 });
 
 async function mockGradBuddy(page, plan = 'plan.response') {

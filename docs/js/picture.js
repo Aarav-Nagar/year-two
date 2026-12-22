@@ -216,7 +216,9 @@ export function buildPicture(root, offers, { onEnds, onNotice }) {
           slab.style.bottom = pct(bottom);
           slab.style.height = pct(block.value);
           slab.hidden = block.value < 0.5;
-          slab.firstChild.textContent = block.kind === 'gone' ? `−${short(block.value)}` : short(block.value);
+          // The dark block's label is everything you pay that year, pulled bands included.
+          slab.firstChild.textContent = block.kind === 'gone' ? `−${short(block.value)}`
+            : short(block.kind === 'rest' ? row.rest : block.value);
           slab.dataset.size = block.value / scaleTop > 0.055 ? 'room' : 'thin';
           bottom += block.value;
         }

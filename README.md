@@ -56,7 +56,7 @@ All of it is in [`docs/js/core.js`](docs/js/core.js), which has no page or netwo
 
 ## GradBuddy
 
-Nothing is sent until you press a button, and the page shows the exact request first.
+Choosing a state or college asks GradBuddy for its lists of colleges and majors. Your figures are sent only when you press a button, and the page shows the exact request first.
 
 - **Sent:** the chosen college and major, your home state, the offer's three prices, the free money in the scenario, the yearly work-study, what your family pays, program length and price increase, whether you have a subsidized loan, and `partner: "year-two"`. No names of you, your offers or your awards. The loans listed on the offer are not sent; GradBuddy picks its own mix.
 - **An award that ends partway cannot be expressed.** GradBuddy takes a scholarship as every year, or once and spread evenly over the years in college. So when free money differs by year, Year Two sends the total as one one-time amount and labels the answer "averaged": the total is right, but borrowing by year, loan mix and interest can differ. `tests/fixtures/no-plan-one-time.*` and `no-plan-recurring.*` are recorded answers showing the two forms are treated the same.
@@ -125,7 +125,7 @@ Your awards at college A never change college B's total. So for each way A can t
 Tests compare it with slow code that tries everything, written separately.
 
 **What leaves my browser?**
-Nothing, unless you press a GradBuddy button. A share link keeps figures after the `#`, which browsers do not send to servers.
+Nothing, unless you use the GradBuddy panel. Choosing a state or college there asks for its lists, and your figures go only when you press a button. A share link keeps figures after the `#`, which browsers do not send to servers.
 
 **What would you not trust it for?**
 The exact bill. It is for comparing offers and finding the questions to ask.

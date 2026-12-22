@@ -25,7 +25,16 @@ const NOTES = {
   link: 'These figures came from a shared link. Check them against the real offers.',
   badLink: 'That link is damaged, so the invented example is shown. Both colleges and every figure are made up.',
 };
-const note = (which) => { $('invented').textContent = NOTES[which]; };
+// While any offer still carries an example college's name, say it is invented.
+const INVENTED = exampleOffers().map((o) => o.name);
+function note(which) {
+  let text = NOTES[which];
+  if (which !== 'example' && which !== 'badLink' && state.offers.some((o) => INVENTED.includes(o.name))) {
+    const warning = 'This page still includes invented example offers. Replace them with your own.';
+    text = which === 'link' ? `${text} ${warning}` : warning;
+  }
+  $('invented').textContent = text;
+}
 
 // ---------- the picture and the answer ----------
 
