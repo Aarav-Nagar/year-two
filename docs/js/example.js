@@ -21,7 +21,7 @@ export function exampleOffers() {
       housing: 12500,
       other: 3500,
       lines: [
-        { id: 'b-access', name: 'Access Grant', type: 'grant', amount: 1500, renews: true, condition: '' },
+        { id: 'b-access', name: 'Access Grant', type: 'grant', amount: 1500, renews: true, condition: 'a new aid form each year' },
         { id: 'b-welcome', name: 'Welcome Award', type: 'grant', amount: 7000, renews: false, condition: '' },
         { id: 'b-work', name: 'Work-study', type: 'work', amount: 2000, renews: true, condition: '' },
         { id: 'b-loan', name: 'Federal loan', type: 'federal', amount: 5500, renews: true, condition: '' },

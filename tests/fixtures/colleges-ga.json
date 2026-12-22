@@ -1,0 +1,44 @@
+[
+ {
+  "unit_id": "139658",
+  "name": "Emory University",
+  "short_name": "Emory",
+  "alias": "",
+  "city": "Atlanta",
+  "state": "GA",
+  "sector": "private",
+  "degrees": [
+   "bachelors",
+   "masters"
+  ],
+  "default_housing": "on_campus"
+ },
+ {
+  "unit_id": "139755",
+  "name": "Georgia Institute of Technology-Main Campus",
+  "short_name": "Georgia Tech",
+  "alias": "Georgia Tech",
+  "city": "Atlanta",
+  "state": "GA",
+  "sector": "public",
+  "degrees": [
+   "bachelors",
+   "masters"
+  ],
+  "default_housing": "on_campus"
+ },
+ {
+  "unit_id": "139959",
+  "name": "University of Georgia",
+  "short_name": "Georgia",
+  "alias": "",
+  "city": "Athens",
+  "state": "GA",
+  "sector": "public",
+  "degrees": [
+   "bachelors",
+   "masters"
+  ],
+  "default_housing": "on_campus"
+ }
+]

@@ -2,21 +2,21 @@
  "version": "2026.11.09",
  "engine": "highs-wasm",
  "person": {
-  "starting_income": 46505,
-  "parent_contribution": 2000,
-  "student_employment_contribution": 2500,
-  "tuition": 11000,
-  "room_and_board": 11000,
+  "starting_income": 83581,
+  "parent_contribution": 3000,
+  "student_employment_contribution": 2000,
+  "tuition": 14000,
+  "room_and_board": 12000,
   "other_expenses": 3000,
   "scholarships": [
    {
     "name": "Grants and scholarships",
-    "amount": 64000,
+    "amount": 52000,
     "is_recurring": false
    }
   ],
   "graduation_time": 4,
-  "major": "Liberal Arts and Sciences, General Studies and Humanities",
+  "major": "Accounting and Related Services",
   "income_appreciation": 0.03,
   "tuition_increase_rate": 0.03,
   "max_dti": 0.2,
@@ -28,7 +28,7 @@
   "federal_unsubsidized_rate": 0.0652,
   "loan_offers": [
    {
-    "provider_name": "Assumed private loan",
+    "provider_name": "Typical Private Loan Offer",
     "rate": 0.1,
     "term_years": 10
    }
@@ -39,20 +39,77 @@
   "parent_plus_rate": 0.0907,
   "borrower_level": "undergraduate",
   "starting_income_source": {
-   "source": "provided",
-   "data_year": null,
-   "projected_to_year": null
+   "source": "school_major",
+   "data_year": 2022,
+   "projected_to_year": 2031
   }
  },
  "context": {
   "college_id": "139959",
   "college_name": "University of Georgia",
   "degree_type": "bachelors",
-  "cip_code": "24.01",
+  "cip_code": "52.03",
   "state": "GA",
+  "housing": "on_campus",
   "major_family": null
  },
- "defaults": null,
+ "defaults": {
+  "college": {
+   "id": "139959",
+   "name": "University of Georgia",
+   "state": "GA",
+   "sector": "public",
+   "matched": "id"
+  },
+  "costs": {
+   "tuition": 12622,
+   "room_and_board": 12866,
+   "other_expenses": 6338,
+   "total": 31826,
+   "housing": "on_campus",
+   "default_housing": "on_campus",
+   "growth_rate": 0.033,
+   "years": 4
+  },
+  "aid": {
+   "grants": 22543,
+   "free_tuition": false,
+   "full_cost_of_attendance": false,
+   "income_basis": "given",
+   "state": "GA"
+  },
+  "salary": {
+   "amount": 83581,
+   "major": "Accounting and Related Services",
+   "cip_code": "52.03",
+   "basis": {
+    "source": "school_major",
+    "data_year": 2022,
+    "projected_to_year": 2031
+   },
+   "offering": "reported",
+   "major_family": null
+  },
+  "notes": [],
+  "filled": [
+   "starting_income",
+   "income_appreciation",
+   "max_dti",
+   "show_federal_loans",
+   "show_private_loans",
+   "federal_repayment_plan",
+   "federal_subsidized_rate",
+   "federal_unsubsidized_rate",
+   "loan_offers",
+   "preexisting_debt",
+   "minimum_payment_only",
+   "show_parent_plus",
+   "parent_plus_rate",
+   "borrower_level",
+   "starting_income_source",
+   "major (the planner's name for it)"
+  ]
+ },
  "payment_limit": {
   "limit_payments_practical": false,
   "guideline_share": 0.2,
@@ -65,1030 +122,1077 @@
   "kind": "plan",
   "result": {
    "borrowing_strategy": {
-    "0|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-     "amount": 4500,
-     "year": 0,
-     "source": "Direct Unsubsidized Federal",
-     "plan": "Repayment Assistance Plan (RAP)"
-    },
-    "1|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-     "amount": 5250,
-     "year": 1,
-     "source": "Direct Unsubsidized Federal",
-     "plan": "Repayment Assistance Plan (RAP)"
-    },
-    "2|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-     "amount": 6022.5,
-     "year": 2,
-     "source": "Direct Unsubsidized Federal",
-     "plan": "Repayment Assistance Plan (RAP)"
-    },
-    "3|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-     "amount": 6818.17,
-     "year": 3,
-     "source": "Direct Unsubsidized Federal",
-     "plan": "Repayment Assistance Plan (RAP)"
-    }
-   },
-   "total_cost": 29309,
-   "total_borrowed": 22590.67,
-   "monthly_payments": {
-    "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     155.02,
-     7595.82,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34,
-     798.34
-    ],
-    "Assumed private loan|Standard Repayment Plan": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   "total_monthly_payments": [
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    7595.82,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34
-   ],
-   "monthly_balances": {
-    "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-     26671.2,
-     26621.2,
-     26571.2,
-     26521.2,
-     26471.2,
-     26421.2,
-     26371.2,
-     26321.2,
-     26271.2,
-     26221.2,
-     26171.2,
-     26121.2,
-     18667.31,
-     17970.39,
-     17269.7,
-     16565.19,
-     15856.86,
-     15144.68,
-     14428.63,
-     13708.69,
-     12984.84,
-     12257.06,
-     11525.32,
-     10789.6
-    ],
-    "Assumed private loan|Standard Repayment Plan": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   "monthly_interest_paid": {
-    "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     105.02,
-     141.93,
-     101.43,
-     97.64,
-     93.83,
-     90,
-     86.16,
-     82.29,
-     78.4,
-     74.48,
-     70.55,
-     66.6,
-     62.62,
-     58.62
-    ],
-    "Assumed private loan|Standard Repayment Plan": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0
-    ]
-   },
-   "success": true,
-   "federal_repayment_plan": "rap",
-   "first_year_income": 46505,
-   "proven_optimal": true,
-   "monthly_savings_deposit": [
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    620.07,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "monthly_savings_withdrawal": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    6820.73,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "savings_balance": [
-    0,
-    620.07,
-    1240.13,
-    1860.2,
-    2480.27,
-    3100.33,
-    3720.4,
-    4340.47,
-    4960.53,
-    5580.6,
-    6200.67,
-    6820.73,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "monthly_set_aside": [
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    775.08,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34
-   ],
-   "savings_rate": 0,
-   "exact_finished": true,
-   "minimum_feasible_budget": 304
-  }
- },
- "result": {
-  "borrowing_strategy": {
-   "0|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 4500,
-    "year": 0,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   },
-   "1|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 5250,
-    "year": 1,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   },
-   "2|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 6022.5,
-    "year": 2,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   },
-   "3|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 6818.17,
-    "year": 3,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   }
-  },
-  "total_cost": 29309,
-  "total_borrowed": 22590.67,
-  "monthly_payments": {
-   "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    7595.82,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34
-   ],
-   "Assumed private loan|Standard Repayment Plan": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  "total_monthly_payments": [
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   7595.82,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34
-  ],
-  "monthly_balances": {
-   "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-    26671.2,
-    26621.2,
-    26571.2,
-    26521.2,
-    26471.2,
-    26421.2,
-    26371.2,
-    26321.2,
-    26271.2,
-    26221.2,
-    26171.2,
-    26121.2,
-    18667.31,
-    17970.39,
-    17269.7,
-    16565.19,
-    15856.86,
-    15144.68,
-    14428.63,
-    13708.69,
-    12984.84,
-    12257.06,
-    11525.32,
-    10789.6
-   ],
-   "Assumed private loan|Standard Repayment Plan": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  "monthly_interest_paid": {
-   "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    141.93,
-    101.43,
-    97.64,
-    93.83,
-    90,
-    86.16,
-    82.29,
-    78.4,
-    74.48,
-    70.55,
-    66.6,
-    62.62,
-    58.62
-   ],
-   "Assumed private loan|Standard Repayment Plan": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ]
-  },
-  "success": true,
-  "federal_repayment_plan": "rap",
-  "first_year_income": 46505,
-  "proven_optimal": true,
-  "monthly_savings_deposit": [
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   620.07,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "monthly_savings_withdrawal": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   6820.73,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "savings_balance": [
-   0,
-   620.07,
-   1240.13,
-   1860.2,
-   2480.27,
-   3100.33,
-   3720.4,
-   4340.47,
-   4960.53,
-   5580.6,
-   6200.67,
-   6820.73,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
-  "monthly_set_aside": [
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   775.08,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34,
-   798.34
-  ],
-  "savings_rate": 0,
-  "exact_finished": true,
-  "minimum_feasible_budget": 304
- },
- "minimum": {
-  "borrowing_strategy": {
-   "0|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 4500,
-    "year": 0,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   },
-   "1|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 5250,
-    "year": 1,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   },
-   "2|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 6022.5,
-    "year": 2,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   },
-   "3|Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": {
-    "amount": 6818.17,
-    "year": 3,
-    "source": "Direct Unsubsidized Federal",
-    "plan": "Repayment Assistance Plan (RAP)"
-   }
-  },
-  "total_cost": 42085.02,
-  "total_borrowed": 22590.67,
-  "monthly_payments": {
-   "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67
-   ]
-  },
-  "total_monthly_payments": [
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   155.02,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67,
-   159.67
-  ],
-  "monthly_balances": {
-   "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-    26671.19,
-    26621.19,
-    26571.19,
-    26521.19,
-    26471.19,
-    26421.19,
-    26371.19,
-    26321.19,
-    26271.19,
-    26221.19,
-    26171.19,
-    26121.19,
-    26071.19,
-    26021.19,
-    25971.19,
-    25921.19,
-    25871.19,
-    25821.19,
-    25771.19,
-    25721.19,
-    25671.19,
-    25621.19,
-    25571.19,
-    25521.19
-   ]
-  },
-  "monthly_interest_paid": {
-   "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)": [
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    105.02,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67,
-    109.67
-   ]
-  },
-  "success": true,
-  "federal_repayment_plan": "rap"
- },
- "lowest_fixed_payment": {
-  "monthly_payment": 304,
-  "share_of_salary": 0.078,
-  "result": {
-   "borrowing_strategy": {
     "0|Direct Unsubsidized Federal|Standard Repayment Plan": {
-     "amount": 4500,
+     "amount": 5441.87,
      "year": 0,
      "source": "Direct Unsubsidized Federal",
      "plan": "Standard Repayment Plan"
     },
     "1|Direct Unsubsidized Federal|Standard Repayment Plan": {
-     "amount": 5250,
+     "amount": 6431.3,
      "year": 1,
      "source": "Direct Unsubsidized Federal",
      "plan": "Standard Repayment Plan"
     },
     "2|Direct Unsubsidized Federal|Standard Repayment Plan": {
-     "amount": 6022.5,
+     "amount": 7420.73,
      "year": 2,
      "source": "Direct Unsubsidized Federal",
      "plan": "Standard Repayment Plan"
     },
     "3|Direct Unsubsidized Federal|Standard Repayment Plan": {
-     "amount": 6818.17,
+     "amount": 7420.73,
      "year": 3,
      "source": "Direct Unsubsidized Federal",
      "plan": "Standard Repayment Plan"
+    },
+    "0|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 5558.14,
+     "year": 0,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    },
+    "1|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 5438.7,
+     "year": 1,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    },
+    "2|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 5345.37,
+     "year": 2,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    },
+    "3|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 6268.36,
+     "year": 3,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
     }
    },
-   "total_cost": 36331.23,
-   "total_borrowed": 22590.67,
+   "total_cost": 70308.64,
+   "total_borrowed": 49325.2,
    "monthly_payments": {
     "Direct Unsubsidized Federal|Standard Repayment Plan": [
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304,
-     304
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73
+    ],
+    "Typical Private Loan Offer|Standard Repayment Plan": [
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1117.29,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08,
+     1159.08
     ]
    },
    "total_monthly_payments": [
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81
    ],
    "monthly_balances": {
     "Direct Unsubsidized Federal|Standard Repayment Plan": [
-     26671.2,
-     26512.11,
-     26352.16,
-     26191.34,
-     26029.65,
-     25867.07,
-     25703.62,
-     25539.27,
-     25374.04,
-     25207.9,
-     25040.87,
-     24872.92,
-     24704.06,
-     24534.29,
-     24363.59,
-     24191.97,
-     24019.41,
-     23845.92,
-     23671.48,
-     23496.09,
-     23319.76,
-     23142.46,
-     22964.2,
-     22784.97
+     31612.9,
+     31508.93,
+     31404.4,
+     31299.3,
+     31193.63,
+     31087.39,
+     30980.57,
+     30873.16,
+     30765.18,
+     30656.61,
+     30547.44,
+     30437.69,
+     30327.34,
+     30216.38,
+     30104.83,
+     29992.67,
+     29879.9,
+     29766.52,
+     29652.52,
+     29537.9,
+     29422.66,
+     29306.79,
+     29190.3,
+     29073.17
+    ],
+    "Typical Private Loan Offer|Standard Repayment Plan": [
+     28726.61,
+     27848.72,
+     26963.5,
+     26070.91,
+     25170.88,
+     24263.35,
+     23348.26,
+     22425.54,
+     21495.14,
+     20556.97,
+     19611,
+     18657.13,
+     17695.32,
+     16683.71,
+     15663.66,
+     14635.11,
+     13598,
+     12552.24,
+     11497.76,
+     10434.5,
+     9362.38,
+     8281.32,
+     7191.25,
+     6092.1
     ]
    },
    "monthly_interest_paid": {
     "Direct Unsubsidized Federal|Standard Repayment Plan": [
-     144.91,
-     144.05,
-     143.18,
-     142.31,
-     141.43,
-     140.54,
-     139.66,
-     138.76,
-     137.87,
-     136.96,
-     136.06,
-     135.14,
-     134.23,
-     133.3,
-     132.38,
-     131.44,
-     130.51,
-     129.56,
-     128.62,
-     127.66,
-     126.7,
-     125.74,
-     124.77,
-     123.8
+     171.76,
+     171.2,
+     170.63,
+     170.06,
+     169.49,
+     168.91,
+     168.33,
+     167.74,
+     167.16,
+     166.57,
+     165.97,
+     165.38,
+     164.78,
+     164.18,
+     163.57,
+     162.96,
+     162.35,
+     161.73,
+     161.11,
+     160.49,
+     159.86,
+     159.23,
+     158.6,
+     157.96
+    ],
+    "Typical Private Loan Offer|Standard Repayment Plan": [
+     239.39,
+     232.07,
+     224.7,
+     217.26,
+     209.76,
+     202.19,
+     194.57,
+     186.88,
+     179.13,
+     171.31,
+     163.42,
+     155.48,
+     147.46,
+     139.03,
+     130.53,
+     121.96,
+     113.32,
+     104.6,
+     95.81,
+     86.95,
+     78.02,
+     69.01,
+     59.93,
+     50.77
     ]
    },
    "success": true,
    "federal_repayment_plan": "standard",
-   "minimum_feasible_budget": 304
+   "first_year_income": 83581,
+   "proven_optimal": true,
+   "exact_finished": true,
+   "minimum_feasible_budget": 656
+  }
+ },
+ "result": {
+  "borrowing_strategy": {
+   "0|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 5441.87,
+    "year": 0,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "1|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 6431.3,
+    "year": 1,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "2|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 7420.73,
+    "year": 2,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "3|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 7420.73,
+    "year": 3,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "0|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 5558.14,
+    "year": 0,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   },
+   "1|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 5438.7,
+    "year": 1,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   },
+   "2|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 5345.37,
+    "year": 2,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   },
+   "3|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 6268.36,
+    "year": 3,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   }
+  },
+  "total_cost": 70308.64,
+  "total_borrowed": 49325.2,
+  "monthly_payments": {
+   "Direct Unsubsidized Federal|Standard Repayment Plan": [
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73
+   ],
+   "Typical Private Loan Offer|Standard Repayment Plan": [
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1117.29,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08,
+    1159.08
+   ]
+  },
+  "total_monthly_payments": [
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1393.02,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81,
+   1434.81
+  ],
+  "monthly_balances": {
+   "Direct Unsubsidized Federal|Standard Repayment Plan": [
+    31612.9,
+    31508.93,
+    31404.4,
+    31299.3,
+    31193.63,
+    31087.39,
+    30980.57,
+    30873.16,
+    30765.18,
+    30656.61,
+    30547.44,
+    30437.69,
+    30327.34,
+    30216.38,
+    30104.83,
+    29992.67,
+    29879.9,
+    29766.52,
+    29652.52,
+    29537.9,
+    29422.66,
+    29306.79,
+    29190.3,
+    29073.17
+   ],
+   "Typical Private Loan Offer|Standard Repayment Plan": [
+    28726.61,
+    27848.72,
+    26963.5,
+    26070.91,
+    25170.88,
+    24263.35,
+    23348.26,
+    22425.54,
+    21495.14,
+    20556.97,
+    19611,
+    18657.13,
+    17695.32,
+    16683.71,
+    15663.66,
+    14635.11,
+    13598,
+    12552.24,
+    11497.76,
+    10434.5,
+    9362.38,
+    8281.32,
+    7191.25,
+    6092.1
+   ]
+  },
+  "monthly_interest_paid": {
+   "Direct Unsubsidized Federal|Standard Repayment Plan": [
+    171.76,
+    171.2,
+    170.63,
+    170.06,
+    169.49,
+    168.91,
+    168.33,
+    167.74,
+    167.16,
+    166.57,
+    165.97,
+    165.38,
+    164.78,
+    164.18,
+    163.57,
+    162.96,
+    162.35,
+    161.73,
+    161.11,
+    160.49,
+    159.86,
+    159.23,
+    158.6,
+    157.96
+   ],
+   "Typical Private Loan Offer|Standard Repayment Plan": [
+    239.39,
+    232.07,
+    224.7,
+    217.26,
+    209.76,
+    202.19,
+    194.57,
+    186.88,
+    179.13,
+    171.31,
+    163.42,
+    155.48,
+    147.46,
+    139.03,
+    130.53,
+    121.96,
+    113.32,
+    104.6,
+    95.81,
+    86.95,
+    78.02,
+    69.01,
+    59.93,
+    50.77
+   ]
+  },
+  "success": true,
+  "federal_repayment_plan": "standard",
+  "first_year_income": 83581,
+  "proven_optimal": true,
+  "exact_finished": true,
+  "minimum_feasible_budget": 656
+ },
+ "minimum": {
+  "borrowing_strategy": {
+   "0|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 5441.87,
+    "year": 0,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "1|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 6431.3,
+    "year": 1,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "2|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 7420.73,
+    "year": 2,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "3|Direct Unsubsidized Federal|Standard Repayment Plan": {
+    "amount": 7420.73,
+    "year": 3,
+    "source": "Direct Unsubsidized Federal",
+    "plan": "Standard Repayment Plan"
+   },
+   "0|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 5558.14,
+    "year": 0,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   },
+   "1|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 5438.7,
+    "year": 1,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   },
+   "2|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 5345.37,
+    "year": 2,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   },
+   "3|Typical Private Loan Offer|Standard Repayment Plan": {
+    "amount": 6268.36,
+    "year": 3,
+    "source": "Typical Private Loan Offer",
+    "plan": "Standard Repayment Plan"
+   }
+  },
+  "total_cost": 95185.8,
+  "total_borrowed": 49325.2,
+  "monthly_payments": {
+   "Direct Unsubsidized Federal|Standard Repayment Plan": [
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73,
+    275.73
+   ],
+   "Typical Private Loan Offer|Standard Repayment Plan": [
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62,
+    379.62
+   ]
+  },
+  "total_monthly_payments": [
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35,
+   655.35
+  ],
+  "monthly_balances": {
+   "Direct Unsubsidized Federal|Standard Repayment Plan": [
+    31612.92,
+    31508.96,
+    31404.43,
+    31299.33,
+    31193.66,
+    31087.41,
+    30980.59,
+    30873.19,
+    30765.2,
+    30656.63,
+    30547.47,
+    30437.71,
+    30327.36,
+    30216.41,
+    30104.85,
+    29992.69,
+    29879.92,
+    29766.54,
+    29652.54,
+    29537.92,
+    29422.68,
+    29306.81,
+    29190.32,
+    29073.19
+   ],
+   "Typical Private Loan Offer|Standard Repayment Plan": [
+    28726.61,
+    28586.37,
+    28444.97,
+    28302.39,
+    28158.62,
+    28013.65,
+    27867.47,
+    27720.07,
+    27571.45,
+    27421.59,
+    27270.48,
+    27118.11,
+    26964.47,
+    26809.55,
+    26653.34,
+    26495.82,
+    26337,
+    26176.85,
+    26015.36,
+    25852.53,
+    25688.35,
+    25522.79,
+    25355.86,
+    25187.53
+   ]
+  },
+  "monthly_interest_paid": {
+   "Direct Unsubsidized Federal|Standard Repayment Plan": [
+    171.76,
+    171.2,
+    170.63,
+    170.06,
+    169.49,
+    168.91,
+    168.33,
+    167.74,
+    167.16,
+    166.57,
+    165.97,
+    165.38,
+    164.78,
+    164.18,
+    163.57,
+    162.96,
+    162.35,
+    161.73,
+    161.11,
+    160.49,
+    159.86,
+    159.23,
+    158.6,
+    157.96
+   ],
+   "Typical Private Loan Offer|Standard Repayment Plan": [
+    239.39,
+    238.22,
+    237.04,
+    235.85,
+    234.66,
+    233.45,
+    232.23,
+    231,
+    229.76,
+    228.51,
+    227.25,
+    225.98,
+    224.7,
+    223.41,
+    222.11,
+    220.8,
+    219.47,
+    218.14,
+    216.79,
+    215.44,
+    214.07,
+    212.69,
+    211.3,
+    209.9
+   ]
+  },
+  "success": true,
+  "federal_repayment_plan": "standard"
+ },
+ "lowest_fixed_payment": {
+  "monthly_payment": 656,
+  "share_of_salary": 0.094,
+  "result": {
+   "borrowing_strategy": {
+    "0|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 5441.87,
+     "year": 0,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "0|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 5558.14,
+     "year": 0,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    },
+    "1|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 6431.3,
+     "year": 1,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "1|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 5438.71,
+     "year": 1,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    },
+    "2|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 7420.73,
+     "year": 2,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "2|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 5345.37,
+     "year": 2,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    },
+    "3|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 7420.73,
+     "year": 3,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "3|Typical Private Loan Offer|Standard Repayment Plan": {
+     "amount": 6268.36,
+     "year": 3,
+     "source": "Typical Private Loan Offer",
+     "plan": "Standard Repayment Plan"
+    }
+   },
+   "total_cost": 93588.15,
+   "total_borrowed": 49325.21,
+   "monthly_payments": {
+    "Direct Unsubsidized Federal|Standard Repayment Plan": [
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73
+    ],
+    "Typical Private Loan Offer|Standard Repayment Plan": [
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27,
+     380.27
+    ]
+   },
+   "total_monthly_payments": [
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656
+   ],
+   "monthly_balances": {
+    "Direct Unsubsidized Federal|Standard Repayment Plan": [
+     31612.9,
+     31508.93,
+     31404.4,
+     31299.3,
+     31193.63,
+     31087.39,
+     30980.57,
+     30873.16,
+     30765.18,
+     30656.61,
+     30547.44,
+     30437.69,
+     30327.34,
+     30216.38,
+     30104.83,
+     29992.67,
+     29879.9,
+     29766.52,
+     29652.52,
+     29537.9,
+     29422.66,
+     29306.79,
+     29190.3,
+     29073.17
+    ],
+    "Typical Private Loan Offer|Standard Repayment Plan": [
+     28726.61,
+     28585.73,
+     28443.68,
+     28300.44,
+     28156,
+     28010.37,
+     27863.52,
+     27715.44,
+     27566.14,
+     27415.58,
+     27263.78,
+     27110.7,
+     26956.36,
+     26800.72,
+     26643.79,
+     26485.55,
+     26326,
+     26165.11,
+     26002.88,
+     25839.3,
+     25674.36,
+     25508.04,
+     25340.34,
+     25171.24
+    ]
+   },
+   "monthly_interest_paid": {
+    "Direct Unsubsidized Federal|Standard Repayment Plan": [
+     171.76,
+     171.2,
+     170.63,
+     170.06,
+     169.49,
+     168.91,
+     168.33,
+     167.74,
+     167.16,
+     166.57,
+     165.97,
+     165.38,
+     164.78,
+     164.18,
+     163.57,
+     162.96,
+     162.35,
+     161.73,
+     161.11,
+     160.49,
+     159.86,
+     159.23,
+     158.6,
+     157.96
+    ],
+    "Typical Private Loan Offer|Standard Repayment Plan": [
+     239.39,
+     238.21,
+     237.03,
+     235.84,
+     234.63,
+     233.42,
+     232.2,
+     230.96,
+     229.72,
+     228.46,
+     227.2,
+     225.92,
+     224.64,
+     223.34,
+     222.03,
+     220.71,
+     219.38,
+     218.04,
+     216.69,
+     215.33,
+     213.95,
+     212.57,
+     211.17,
+     209.76
+    ]
+   },
+   "success": true,
+   "federal_repayment_plan": "standard",
+   "minimum_feasible_budget": 656
   }
  },
  "headline": {
   "kind": "plan",
-  "total_borrowed": 22590.67,
-  "monthly_payment": 155.02,
-  "income_share_pct": 4,
+  "total_borrowed": 49325.2,
+  "monthly_payment": 1393.02,
+  "income_share_pct": 20,
   "fixed_monthly": false,
   "breakdown": {
-   "borrowed": 22591,
+   "borrowed": 49325,
    "borrowed_by_year": [
-    4500,
-    5250,
-    6023,
-    6818
+    11000,
+    11870,
+    12766,
+    13689
    ],
    "existing_debt": 0,
    "loans": [
     {
-     "key": "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)",
+     "key": "Direct Unsubsidized Federal|Standard Repayment Plan",
      "name": "Federal, unsubsidized",
-     "borrowed": 22591
+     "borrowed": 26715
+    },
+    {
+     "key": "Typical Private Loan Offer|Standard Repayment Plan",
+     "name": "Private loan (estimate)",
+     "borrowed": 22610
     }
    ],
    "college_years": [
     {
-     "cost": 25000,
-     "tuition": 11000,
-     "housing": 11000,
+     "cost": 29000,
+     "tuition": 14000,
+     "housing": 12000,
      "other": 3000,
-     "grants": 16000,
-     "price": 9000,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 4500
+     "grants": 13000,
+     "price": 16000,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 11000
     },
     {
-     "cost": 25750,
-     "tuition": 11330,
-     "housing": 11330,
+     "cost": 29870,
+     "tuition": 14420,
+     "housing": 12360,
      "other": 3090,
-     "grants": 16000,
-     "price": 9750,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 5250
+     "grants": 13000,
+     "price": 16870,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 11870
     },
     {
-     "cost": 26523,
-     "tuition": 11670,
-     "housing": 11670,
+     "cost": 30766,
+     "tuition": 14852,
+     "housing": 12731,
      "other": 3183,
-     "grants": 16000,
-     "price": 10523,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 6023
+     "grants": 13000,
+     "price": 17766,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 12766
     },
     {
-     "cost": 27318,
-     "tuition": 12020,
-     "housing": 12020,
+     "cost": 31689,
+     "tuition": 15298,
+     "housing": 13113,
      "other": 3278,
-     "grants": 16000,
-     "price": 11318,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 6818
+     "grants": 13000,
+     "price": 18689,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 13689
     }
    ],
-   "interest_before_grad": 4081,
-   "interest_after_grad": 2637,
+   "interest_before_grad": 11014,
+   "interest_after_grad": 9970,
    "forgiven": 0,
-   "repaid": 29309
+   "repaid": 70309
   },
-  "repayment_months": 37,
+  "repayment_months": 49,
   "college_years": 4,
   "no_new_loans": false,
   "payers": null
@@ -1098,102 +1202,123 @@
   "ledger": {
    "years": [
     {
-     "cost": 25000,
-     "tuition": 11000,
-     "housing": 11000,
+     "cost": 29000,
+     "tuition": 14000,
+     "housing": 12000,
      "other": 3000,
-     "grants": 16000,
-     "price": 9000,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 4500
+     "grants": 13000,
+     "price": 16000,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 11000
     },
     {
-     "cost": 25750,
-     "tuition": 11330,
-     "housing": 11330,
+     "cost": 29870,
+     "tuition": 14420,
+     "housing": 12360,
      "other": 3090,
-     "grants": 16000,
-     "price": 9750,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 5250
+     "grants": 13000,
+     "price": 16870,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 11870
     },
     {
-     "cost": 26523,
-     "tuition": 11670,
-     "housing": 11670,
+     "cost": 30766,
+     "tuition": 14852,
+     "housing": 12731,
      "other": 3183,
-     "grants": 16000,
-     "price": 10523,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 6023
+     "grants": 13000,
+     "price": 17766,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 12766
     },
     {
-     "cost": 27318,
-     "tuition": 12020,
-     "housing": 12020,
+     "cost": 31689,
+     "tuition": 15298,
+     "housing": 13113,
      "other": 3278,
-     "grants": 16000,
-     "price": 11318,
-     "family": 4500,
-     "work": 2500,
-     "parents": 2000,
-     "borrowed": 6818
+     "grants": 13000,
+     "price": 18689,
+     "family": 5000,
+     "work": 2000,
+     "parents": 3000,
+     "borrowed": 13689
     }
    ],
-   "sticker": 104591,
-   "tuition": 46020,
-   "housing": 46020,
+   "sticker": 121325,
+   "tuition": 58570,
+   "housing": 50204,
    "other": 12551,
-   "grants": 64000,
-   "price": 40591,
-   "family": 18000,
-   "parents": 8000,
-   "work": 10000,
-   "borrowed_new": 22591,
+   "grants": 52000,
+   "price": 69325,
+   "family": 20000,
+   "parents": 12000,
+   "work": 8000,
+   "borrowed_new": 49325,
    "existing_debt": 0,
-   "borrowed": 22591,
-   "interest": 6718,
-   "interest_before_grad": 4081,
-   "fees_before_grad": 241,
-   "interest_after_grad": 2637,
+   "borrowed": 49325,
+   "interest": 20983,
+   "interest_before_grad": 11014,
+   "fees_before_grad": 285,
+   "interest_after_grad": 9970,
    "forgiven": 0,
    "paid_in_college": 0,
-   "repaid": 29309,
+   "repaid": 70309,
    "loans": [
     {
-     "interest_before_grad": 4081,
-     "fees_before_grad": 241,
-     "key": "Direct Unsubsidized Federal|Repayment Assistance Plan (RAP)",
+     "interest_before_grad": 4898,
+     "fees_before_grad": 285,
+     "key": "Direct Unsubsidized Federal|Standard Repayment Plan",
      "name": "Federal, unsubsidized",
      "note": "Interest grows while you're in school",
      "rate": 0.0652,
      "federal": true,
      "existing": false,
-     "borrowed": 22591,
-     "interest": 6718,
+     "borrowed": 26715,
+     "interest": 11183,
      "forgiven": 0,
-     "paid_back": 29309,
+     "paid_back": 37898,
      "paid_in_college": 0,
      "by_year": [
-      4500,
-      5250,
-      6023,
-      6818
+      5442,
+      6431,
+      7421,
+      7421
+     ]
+    },
+    {
+     "interest_before_grad": 6116,
+     "fees_before_grad": 0,
+     "key": "Typical Private Loan Offer|Standard Repayment Plan",
+     "name": "Private loan (estimate)",
+     "note": "Interest grows while you're in school",
+     "rate": 0.1,
+     "federal": false,
+     "existing": false,
+     "borrowed": 22610,
+     "interest": 9800,
+     "forgiven": 0,
+     "paid_back": 32411,
+     "paid_in_college": 0,
+     "by_year": [
+      5558,
+      5439,
+      5345,
+      6268
      ]
     }
    ],
    "other_debt": [],
-   "federal_pct": 100,
+   "federal_pct": 54,
    "exact": {
-    "borrowed": 22590.67,
-    "repaid": 29309,
-    "interest": 6718.33,
+    "borrowed": 49325.2,
+    "repaid": 70308.64,
+    "interest": 20983.44,
     "forgiven": 0,
     "paid_in_college": 0
    }
@@ -1201,50 +1326,42 @@
   "years": 4,
   "no_new_loans": false,
   "view": {
-   "months": 37,
-   "first_payment": 775.09,
-   "peak_payment": 822.29,
+   "months": 49,
+   "first_payment": 1393.02,
+   "peak_payment": 1522.19,
    "varies": true,
    "trend": "rising",
-   "start_balance": 26671,
+   "start_balance": 60340,
    "end_balance": 0,
    "points": [
     {
      "year": 0,
-     "balance": 26671
+     "balance": 60340
     },
     {
      "year": 1,
-     "balance": 18667
+     "balance": 48023
     },
     {
      "year": 2,
-     "balance": 10050
+     "balance": 33939
     },
     {
      "year": 3,
-     "balance": 557
+     "balance": 17986
     },
     {
-     "year": 3.08,
+     "year": 4,
+     "balance": 372
+    },
+    {
+     "year": 4.08,
      "balance": 0
     }
    ],
-   "savings": {
-    "first_month": 1,
-    "last_month": 11,
-    "deposit": 620.07,
-    "first_deposit": 620.07,
-    "loan_payment": 155.02,
-    "withdraw_month": 12,
-    "withdrawn": 6820.73,
-    "peak": 6820.73,
-    "part_saved": 0,
-    "part_months": [],
-    "interest_waived": false
-   }
+   "savings": null
   },
-  "end_year": 2034,
+  "end_year": 2035,
   "paid_off": true,
   "payers": null,
   "family_budget": null,
@@ -1254,183 +1371,54 @@
     "kind": "federal",
     "label": "Federal",
     "note": "Can be paused if you lose your job",
-    "borrowed": 22591,
+    "borrowed": 26715,
     "rate": "6.52%",
-    "months": 37
+    "months": 49
+   },
+   {
+    "kind": "private",
+    "label": "Private",
+    "note": "Needs a co-signer (often a parent), who owes it too if it isn't paid",
+    "borrowed": 22610,
+    "rate": "10%",
+    "months": 29
    }
   ],
-  "terms": "Federal loans over 3 years.",
+  "terms": "Federal loans over 4 years, private over 2 years.",
   "rec": {
-   "repaid": 29309,
-   "repaid_exact": 29309,
+   "repaid": 70309,
+   "repaid_exact": 70308.64,
    "view": {
-    "months": 37,
-    "first_payment": 775.09,
-    "peak_payment": 822.29,
+    "months": 49,
+    "first_payment": 1393.02,
+    "peak_payment": 1522.19,
     "varies": true,
     "trend": "rising",
-    "start_balance": 26671,
+    "start_balance": 60340,
     "end_balance": 0,
     "points": [
      {
       "year": 0,
-      "balance": 26671
+      "balance": 60340
      },
      {
       "year": 1,
-      "balance": 18667
+      "balance": 48023
      },
      {
       "year": 2,
-      "balance": 10050
+      "balance": 33939
      },
      {
       "year": 3,
-      "balance": 557
-     },
-     {
-      "year": 3.08,
-      "balance": 0
-     }
-    ],
-    "savings": {
-     "first_month": 1,
-     "last_month": 11,
-     "deposit": 620.07,
-     "first_deposit": 620.07,
-     "loan_payment": 155.02,
-     "withdraw_month": 12,
-     "withdrawn": 6820.73,
-     "peak": 6820.73,
-     "part_saved": 0,
-     "part_months": [],
-     "interest_waived": false
-    }
-   },
-   "groups": [
-    {
-     "kind": "federal",
-     "label": "Federal",
-     "note": "Can be paused if you lose your job",
-     "borrowed": 22591,
-     "rate": "6.52%",
-     "months": 37
-    }
-   ],
-   "payments": [
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    775.09,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34,
-    798.34
-   ],
-   "lines": [
-    {
-     "kind": "federal",
-     "label": "Federal loans",
-     "plan": "RAP",
-     "first": 155.02,
-     "peak": 211.74,
-     "months": 37,
-     "income_based": true,
-     "extra": 657.83,
-     "forgiven": false
-    }
-   ]
-  },
-  "low": {
-   "repaid": 42085,
-   "repaid_exact": 42085.02,
-   "view": {
-    "months": 170,
-    "first_payment": 155.02,
-    "peak_payment": 410.33,
-    "varies": true,
-    "trend": "rising",
-    "start_balance": 26671,
-    "end_balance": 0,
-    "points": [
-     {
-      "year": 0,
-      "balance": 26671
-     },
-     {
-      "year": 1,
-      "balance": 26071
-     },
-     {
-      "year": 2,
-      "balance": 25471
-     },
-     {
-      "year": 3,
-      "balance": 24871
+      "balance": 17986
      },
      {
       "year": 4,
-      "balance": 23924
+      "balance": 372
      },
      {
-      "year": 5,
-      "balance": 22835
-     },
-     {
-      "year": 6,
-      "balance": 21591
-     },
-     {
-      "year": 7,
-      "balance": 20181
-     },
-     {
-      "year": 8,
-      "balance": 18590
-     },
-     {
-      "year": 9,
-      "balance": 16803
-     },
-     {
-      "year": 10,
-      "balance": 14181
-     },
-     {
-      "year": 11,
-      "balance": 11270
-     },
-     {
-      "year": 12,
-      "balance": 8047
-     },
-     {
-      "year": 13,
-      "balance": 4488
-     },
-     {
-      "year": 14,
-      "balance": 567
-     },
-     {
-      "year": 14.17,
+      "year": 4.08,
       "balance": 0
      }
     ],
@@ -1441,105 +1429,144 @@
      "kind": "federal",
      "label": "Federal",
      "note": "Can be paused if you lose your job",
-     "borrowed": 22591,
+     "borrowed": 26715,
      "rate": "6.52%",
-     "months": 170
+     "months": 49
+    },
+    {
+     "kind": "private",
+     "label": "Private",
+     "note": "Needs a co-signer (often a parent), who owes it too if it isn't paid",
+     "borrowed": 22610,
+     "rate": "10%",
+     "months": 29
     }
    ],
    "payments": [
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    155.02,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67,
-    159.67
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1393.02,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81,
+    1434.81
    ],
    "lines": [
     {
      "kind": "federal",
      "label": "Federal loans",
-     "plan": "RAP",
-     "first": 155.02,
-     "peak": 410.33,
-     "months": 170,
-     "income_based": true,
+     "plan": "Standard 15-year",
+     "first": 275.73,
+     "peak": 1522.19,
+     "months": 49,
+     "income_based": false,
+     "extra": 0,
+     "forgiven": false
+    },
+    {
+     "kind": "private",
+     "label": "Private loan (estimate)",
+     "plan": "10-year",
+     "first": 1117.29,
+     "peak": 1202.12,
+     "months": 29,
+     "income_based": false,
      "extra": 0,
      "forgiven": false
     }
    ]
   },
-  "fixed": {
-   "repaid": 36331,
-   "repaid_exact": 36331.23,
+  "low": {
+   "repaid": 95186,
+   "repaid_exact": 95185.8,
    "view": {
-    "months": 120,
-    "first_payment": 304,
-    "peak_payment": 304,
+    "months": 180,
+    "first_payment": 655.35,
+    "peak_payment": 655.35,
     "varies": true,
-    "trend": "flat",
-    "start_balance": 26671,
+    "trend": "falling",
+    "start_balance": 60340,
     "end_balance": 0,
     "points": [
      {
       "year": 0,
-      "balance": 26671
+      "balance": 60340
      },
      {
       "year": 1,
-      "balance": 24704
+      "balance": 57292
      },
      {
       "year": 2,
-      "balance": 22605
+      "balance": 53973
      },
      {
       "year": 3,
-      "balance": 20364
+      "balance": 50359
      },
      {
       "year": 4,
-      "balance": 17974
+      "balance": 46420
      },
      {
       "year": 5,
-      "balance": 15422
+      "balance": 42129
      },
      {
       "year": 6,
-      "balance": 12699
+      "balance": 37450
      },
      {
       "year": 7,
-      "balance": 9793
+      "balance": 32348
      },
      {
       "year": 8,
-      "balance": 6692
+      "balance": 26783
      },
      {
       "year": 9,
-      "balance": 3383
+      "balance": 20712
      },
      {
       "year": 10,
+      "balance": 14085
+     },
+     {
+      "year": 11,
+      "balance": 11622
+     },
+     {
+      "year": 12,
+      "balance": 8994
+     },
+     {
+      "year": 13,
+      "balance": 6189
+     },
+     {
+      "year": 14,
+      "balance": 3195
+     },
+     {
+      "year": 15,
       "balance": 0
      }
     ],
@@ -1550,44 +1577,63 @@
      "kind": "federal",
      "label": "Federal",
      "note": "Can be paused if you lose your job",
-     "borrowed": 22591,
+     "borrowed": 26715,
      "rate": "6.52%",
+     "months": 180
+    },
+    {
+     "kind": "private",
+     "label": "Private",
+     "note": "Needs a co-signer (often a parent), who owes it too if it isn't paid",
+     "borrowed": 22610,
+     "rate": "10%",
      "months": 120
     }
    ],
    "payments": [
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304,
-    304
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35,
+    655.35
    ],
    "lines": [
     {
      "kind": "federal",
      "label": "Federal loans",
-     "plan": "Standard 10-year",
-     "first": 304,
-     "peak": 304,
+     "plan": "Standard 15-year",
+     "first": 275.73,
+     "peak": 275.73,
+     "months": 180,
+     "income_based": false,
+     "extra": 0,
+     "forgiven": false
+    },
+    {
+     "kind": "private",
+     "label": "Private loan (estimate)",
+     "plan": "10-year",
+     "first": 379.62,
+     "peak": 379.62,
      "months": 120,
      "income_based": false,
      "extra": 0,
@@ -1595,821 +1641,1275 @@
     }
    ]
   },
-  "fixed_payment": 304,
+  "fixed": {
+   "repaid": 93588,
+   "repaid_exact": 93588.15,
+   "view": {
+    "months": 143,
+    "first_payment": 656,
+    "peak_payment": 656,
+    "varies": true,
+    "trend": "flat",
+    "start_balance": 60340,
+    "end_balance": 0,
+    "points": [
+     {
+      "year": 0,
+      "balance": 60340
+     },
+     {
+      "year": 1,
+      "balance": 57284
+     },
+     {
+      "year": 2,
+      "balance": 53956
+     },
+     {
+      "year": 3,
+      "balance": 50332
+     },
+     {
+      "year": 4,
+      "balance": 46383
+     },
+     {
+      "year": 5,
+      "balance": 42079
+     },
+     {
+      "year": 6,
+      "balance": 37386
+     },
+     {
+      "year": 7,
+      "balance": 32270
+     },
+     {
+      "year": 8,
+      "balance": 26689
+     },
+     {
+      "year": 9,
+      "balance": 20599
+     },
+     {
+      "year": 10,
+      "balance": 13953
+     },
+     {
+      "year": 11,
+      "balance": 6779
+     },
+     {
+      "year": 11.92,
+      "balance": 0
+     }
+    ],
+    "savings": null
+   },
+   "groups": [
+    {
+     "kind": "federal",
+     "label": "Federal",
+     "note": "Can be paused if you lose your job",
+     "borrowed": 26715,
+     "rate": "6.52%",
+     "months": 143
+    },
+    {
+     "kind": "private",
+     "label": "Private",
+     "note": "Needs a co-signer (often a parent), who owes it too if it isn't paid",
+     "borrowed": 22610,
+     "rate": "10%",
+     "months": 120
+    }
+   ],
+   "payments": [
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656,
+    656
+   ],
+   "lines": [
+    {
+     "kind": "federal",
+     "label": "Federal loans",
+     "plan": "Standard 15-year",
+     "first": 275.73,
+     "peak": 656,
+     "months": 143,
+     "income_based": false,
+     "extra": 0,
+     "forgiven": false
+    },
+    {
+     "kind": "private",
+     "label": "Private loan (estimate)",
+     "plan": "10-year",
+     "first": 380.27,
+     "peak": 380.27,
+     "months": 120,
+     "income_based": false,
+     "extra": 0,
+     "forgiven": false
+    }
+   ]
+  },
+  "fixed_payment": 656,
   "only_minimum": false,
-  "saves": 12776,
+  "saves": 24877,
   "two_ways": true,
   "show_minimum": true,
   "recommends_over": true,
-  "low_end_year": 2045,
-  "low_is_rap": true,
+  "low_end_year": 2046,
+  "low_is_rap": false,
   "salary_copy": {
-   "label": "From the plan you were sent",
-   "detail": "Your counselor or partner program set this starting salary in the plan they sent you."
+   "label": "What Accounting and Related Services grads at this school earn",
+   "detail": "Median first-year pay of this school's Accounting and Related Services graduates (College Scorecard). Projected to 2031 from 2022 data."
   },
-  "suggestion_detail": "We set each year's payment to at most 20% of your pay before taxes, so it goes up as you earn more, and put anything over the minimum where it saves the most interest. Paid off in 2034 instead of 2045.",
+  "suggestion_detail": "We set each year's payment to at most 20% of your pay before taxes, so it goes up as you earn more, and put anything over the minimum where it saves the most interest. Paid off in 2035 instead of 2046.",
   "range": {
-   "min": 304,
-   "max": 770,
+   "min": 656,
+   "max": 1390,
    "step": 10
   },
-  "is_rap": true,
+  "is_rap": false,
   "show_forgiveness": false,
   "has_student_federal": true,
-  "extra": 6718,
+  "extra": 20984,
   "schedule": [
    {
     "month": 1,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 981.87,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 877.9,
+     "Direct Loans": 103.97
     },
-    "interest": 105.02,
+    "interest": 411.15,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 239.39,
+     "Direct Loans": 171.76
     },
-    "balance": 26621.2,
+    "balance": 59357.65,
     "balance_breakdown": {
-     "Direct Loans": 26621.2
+     "Typical Private Loan Offer": 27848.72,
+     "Direct Loans": 31508.93
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 2,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 989.75,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 885.22,
+     "Direct Loans": 104.53
     },
-    "interest": 105.02,
+    "interest": 403.27,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 232.07,
+     "Direct Loans": 171.2
     },
-    "balance": 26571.2,
+    "balance": 58367.9,
     "balance_breakdown": {
-     "Direct Loans": 26571.2
+     "Typical Private Loan Offer": 26963.5,
+     "Direct Loans": 31404.4
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 3,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 997.69,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 892.59,
+     "Direct Loans": 105.1
     },
-    "interest": 105.02,
+    "interest": 395.33,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 224.7,
+     "Direct Loans": 170.63
     },
-    "balance": 26521.2,
+    "balance": 57370.21,
     "balance_breakdown": {
-     "Direct Loans": 26521.2
+     "Typical Private Loan Offer": 26070.91,
+     "Direct Loans": 31299.3
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 4,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1005.7,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 900.03,
+     "Direct Loans": 105.67
     },
-    "interest": 105.02,
+    "interest": 387.32,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 217.26,
+     "Direct Loans": 170.06
     },
-    "balance": 26471.2,
+    "balance": 56364.51,
     "balance_breakdown": {
-     "Direct Loans": 26471.2
+     "Typical Private Loan Offer": 25170.88,
+     "Direct Loans": 31193.63
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 5,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1013.77,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 907.53,
+     "Direct Loans": 106.24
     },
-    "interest": 105.02,
+    "interest": 379.25,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 209.76,
+     "Direct Loans": 169.49
     },
-    "balance": 26421.2,
+    "balance": 55350.74,
     "balance_breakdown": {
-     "Direct Loans": 26421.2
+     "Typical Private Loan Offer": 24263.35,
+     "Direct Loans": 31087.39
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 6,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1021.92,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 915.1,
+     "Direct Loans": 106.82
     },
-    "interest": 105.02,
+    "interest": 371.1,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 202.19,
+     "Direct Loans": 168.91
     },
-    "balance": 26371.2,
+    "balance": 54328.83,
     "balance_breakdown": {
-     "Direct Loans": 26371.2
+     "Typical Private Loan Offer": 23348.26,
+     "Direct Loans": 30980.57
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 7,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1030.12,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 922.72,
+     "Direct Loans": 107.4
     },
-    "interest": 105.02,
+    "interest": 362.9,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 194.57,
+     "Direct Loans": 168.33
     },
-    "balance": 26321.2,
+    "balance": 53298.7,
     "balance_breakdown": {
-     "Direct Loans": 26321.2
+     "Typical Private Loan Offer": 22425.54,
+     "Direct Loans": 30873.16
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 8,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1038.4,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 930.41,
+     "Direct Loans": 107.99
     },
-    "interest": 105.02,
+    "interest": 354.62,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 186.88,
+     "Direct Loans": 167.74
     },
-    "balance": 26271.2,
+    "balance": 52260.32,
     "balance_breakdown": {
-     "Direct Loans": 26271.2
+     "Typical Private Loan Offer": 21495.14,
+     "Direct Loans": 30765.18
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 9,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1046.73,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 938.16,
+     "Direct Loans": 108.57
     },
-    "interest": 105.02,
+    "interest": 346.29,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 179.13,
+     "Direct Loans": 167.16
     },
-    "balance": 26221.2,
+    "balance": 51213.58,
     "balance_breakdown": {
-     "Direct Loans": 26221.2
+     "Typical Private Loan Offer": 20556.97,
+     "Direct Loans": 30656.61
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 10,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1055.14,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 945.98,
+     "Direct Loans": 109.16
     },
-    "interest": 105.02,
+    "interest": 337.88,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 171.31,
+     "Direct Loans": 166.57
     },
-    "balance": 26171.2,
+    "balance": 50158.44,
     "balance_breakdown": {
-     "Direct Loans": 26171.2
+     "Typical Private Loan Offer": 19611,
+     "Direct Loans": 30547.44
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 11,
-    "payment": 155.02,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 155.02
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 50,
+    "principal": 1063.63,
     "principal_breakdown": {
-     "Direct Loans": 50
+     "Typical Private Loan Offer": 953.87,
+     "Direct Loans": 109.76
     },
-    "interest": 105.02,
+    "interest": 329.39,
     "interest_breakdown": {
-     "Direct Loans": 105.02
+     "Typical Private Loan Offer": 163.42,
+     "Direct Loans": 165.97
     },
-    "balance": 26121.2,
+    "balance": 49094.82,
     "balance_breakdown": {
-     "Direct Loans": 26121.2
+     "Typical Private Loan Offer": 18657.13,
+     "Direct Loans": 30437.69
     },
-    "federal_payment": 155.02,
-    "savings": 620.07
+    "federal_payment": 275.73
    },
    {
     "month": 12,
-    "payment": 7595.82,
+    "payment": 1393.02,
     "payment_breakdown": {
-     "Direct Loans": 7595.82
+     "Typical Private Loan Offer": 1117.29,
+     "Direct Loans": 275.73
     },
-    "principal": 7453.89,
+    "principal": 1072.16,
     "principal_breakdown": {
-     "Direct Loans": 7453.89
+     "Typical Private Loan Offer": 961.81,
+     "Direct Loans": 110.35
     },
-    "interest": 141.93,
+    "interest": 320.86,
     "interest_breakdown": {
-     "Direct Loans": 141.93
+     "Typical Private Loan Offer": 155.48,
+     "Direct Loans": 165.38
     },
-    "balance": 18667.31,
+    "balance": 48022.66,
     "balance_breakdown": {
-     "Direct Loans": 18667.31
+     "Typical Private Loan Offer": 17695.32,
+     "Direct Loans": 30327.34
     },
-    "federal_payment": 7595.82,
-    "savings": -6820.73
+    "federal_payment": 275.73
    },
    {
     "month": 13,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 696.91,
+    "principal": 1122.57,
     "principal_breakdown": {
-     "Direct Loans": 696.91
+     "Typical Private Loan Offer": 1011.62,
+     "Direct Loans": 110.95
     },
-    "interest": 101.43,
+    "interest": 312.24,
     "interest_breakdown": {
-     "Direct Loans": 101.43
+     "Typical Private Loan Offer": 147.46,
+     "Direct Loans": 164.78
     },
-    "balance": 17970.39,
+    "balance": 46900.09,
     "balance_breakdown": {
-     "Direct Loans": 17970.39
+     "Typical Private Loan Offer": 16683.71,
+     "Direct Loans": 30216.38
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 14,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 700.7,
+    "principal": 1131.6,
     "principal_breakdown": {
-     "Direct Loans": 700.7
+     "Typical Private Loan Offer": 1020.05,
+     "Direct Loans": 111.55
     },
-    "interest": 97.64,
+    "interest": 303.21,
     "interest_breakdown": {
-     "Direct Loans": 97.64
+     "Typical Private Loan Offer": 139.03,
+     "Direct Loans": 164.18
     },
-    "balance": 17269.7,
+    "balance": 45768.49,
     "balance_breakdown": {
-     "Direct Loans": 17269.7
+     "Typical Private Loan Offer": 15663.66,
+     "Direct Loans": 30104.83
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 15,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 704.51,
+    "principal": 1140.71,
     "principal_breakdown": {
-     "Direct Loans": 704.51
+     "Typical Private Loan Offer": 1028.55,
+     "Direct Loans": 112.16
     },
-    "interest": 93.83,
+    "interest": 294.1,
     "interest_breakdown": {
-     "Direct Loans": 93.83
+     "Typical Private Loan Offer": 130.53,
+     "Direct Loans": 163.57
     },
-    "balance": 16565.19,
+    "balance": 44627.78,
     "balance_breakdown": {
-     "Direct Loans": 16565.19
+     "Typical Private Loan Offer": 14635.11,
+     "Direct Loans": 29992.67
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 16,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 708.34,
+    "principal": 1149.89,
     "principal_breakdown": {
-     "Direct Loans": 708.34
+     "Typical Private Loan Offer": 1037.12,
+     "Direct Loans": 112.77
     },
-    "interest": 90,
+    "interest": 284.92,
     "interest_breakdown": {
-     "Direct Loans": 90
+     "Typical Private Loan Offer": 121.96,
+     "Direct Loans": 162.96
     },
-    "balance": 15856.86,
+    "balance": 43477.9,
     "balance_breakdown": {
-     "Direct Loans": 15856.86
+     "Typical Private Loan Offer": 13598,
+     "Direct Loans": 29879.9
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 17,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 712.18,
+    "principal": 1159.14,
     "principal_breakdown": {
-     "Direct Loans": 712.18
+     "Typical Private Loan Offer": 1045.76,
+     "Direct Loans": 113.38
     },
-    "interest": 86.16,
+    "interest": 275.67,
     "interest_breakdown": {
-     "Direct Loans": 86.16
+     "Typical Private Loan Offer": 113.32,
+     "Direct Loans": 162.35
     },
-    "balance": 15144.68,
+    "balance": 42318.76,
     "balance_breakdown": {
-     "Direct Loans": 15144.68
+     "Typical Private Loan Offer": 12552.24,
+     "Direct Loans": 29766.52
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 18,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 716.05,
+    "principal": 1168.48,
     "principal_breakdown": {
-     "Direct Loans": 716.05
+     "Typical Private Loan Offer": 1054.48,
+     "Direct Loans": 114
     },
-    "interest": 82.29,
+    "interest": 266.33,
     "interest_breakdown": {
-     "Direct Loans": 82.29
+     "Typical Private Loan Offer": 104.6,
+     "Direct Loans": 161.73
     },
-    "balance": 14428.63,
+    "balance": 41150.28,
     "balance_breakdown": {
-     "Direct Loans": 14428.63
+     "Typical Private Loan Offer": 11497.76,
+     "Direct Loans": 29652.52
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 19,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 719.94,
+    "principal": 1177.89,
     "principal_breakdown": {
-     "Direct Loans": 719.94
+     "Typical Private Loan Offer": 1063.27,
+     "Direct Loans": 114.62
     },
-    "interest": 78.4,
+    "interest": 256.92,
     "interest_breakdown": {
-     "Direct Loans": 78.4
+     "Typical Private Loan Offer": 95.81,
+     "Direct Loans": 161.11
     },
-    "balance": 13708.69,
+    "balance": 39972.4,
     "balance_breakdown": {
-     "Direct Loans": 13708.69
+     "Typical Private Loan Offer": 10434.5,
+     "Direct Loans": 29537.9
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 20,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 723.86,
+    "principal": 1187.37,
     "principal_breakdown": {
-     "Direct Loans": 723.86
+     "Typical Private Loan Offer": 1072.13,
+     "Direct Loans": 115.24
     },
-    "interest": 74.48,
+    "interest": 247.44,
     "interest_breakdown": {
-     "Direct Loans": 74.48
+     "Typical Private Loan Offer": 86.95,
+     "Direct Loans": 160.49
     },
-    "balance": 12984.84,
+    "balance": 38785.04,
     "balance_breakdown": {
-     "Direct Loans": 12984.84
+     "Typical Private Loan Offer": 9362.38,
+     "Direct Loans": 29422.66
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 21,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 727.79,
+    "principal": 1196.93,
     "principal_breakdown": {
-     "Direct Loans": 727.79
+     "Typical Private Loan Offer": 1081.06,
+     "Direct Loans": 115.87
     },
-    "interest": 70.55,
+    "interest": 237.88,
     "interest_breakdown": {
-     "Direct Loans": 70.55
+     "Typical Private Loan Offer": 78.02,
+     "Direct Loans": 159.86
     },
-    "balance": 12257.06,
+    "balance": 37588.11,
     "balance_breakdown": {
-     "Direct Loans": 12257.06
+     "Typical Private Loan Offer": 8281.32,
+     "Direct Loans": 29306.79
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 22,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 731.74,
+    "principal": 1206.57,
     "principal_breakdown": {
-     "Direct Loans": 731.74
+     "Typical Private Loan Offer": 1090.07,
+     "Direct Loans": 116.5
     },
-    "interest": 66.6,
+    "interest": 228.24,
     "interest_breakdown": {
-     "Direct Loans": 66.6
+     "Typical Private Loan Offer": 69.01,
+     "Direct Loans": 159.23
     },
-    "balance": 11525.32,
+    "balance": 36381.55,
     "balance_breakdown": {
-     "Direct Loans": 11525.32
+     "Typical Private Loan Offer": 7191.25,
+     "Direct Loans": 29190.3
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 23,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 735.72,
+    "principal": 1216.28,
     "principal_breakdown": {
-     "Direct Loans": 735.72
+     "Typical Private Loan Offer": 1099.15,
+     "Direct Loans": 117.13
     },
-    "interest": 62.62,
+    "interest": 218.53,
     "interest_breakdown": {
-     "Direct Loans": 62.62
+     "Typical Private Loan Offer": 59.93,
+     "Direct Loans": 158.6
     },
-    "balance": 10789.6,
+    "balance": 35165.27,
     "balance_breakdown": {
-     "Direct Loans": 10789.6
+     "Typical Private Loan Offer": 6092.1,
+     "Direct Loans": 29073.17
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 24,
-    "payment": 798.34,
+    "payment": 1434.81,
     "payment_breakdown": {
-     "Direct Loans": 798.34
+     "Typical Private Loan Offer": 1159.08,
+     "Direct Loans": 275.73
     },
-    "principal": 739.72,
+    "principal": 1226.08,
     "principal_breakdown": {
-     "Direct Loans": 739.72
+     "Typical Private Loan Offer": 1108.31,
+     "Direct Loans": 117.77
     },
-    "interest": 58.62,
+    "interest": 208.73,
     "interest_breakdown": {
-     "Direct Loans": 58.62
+     "Typical Private Loan Offer": 50.77,
+     "Direct Loans": 157.96
     },
-    "balance": 10049.89,
+    "balance": 33939.19,
     "balance_breakdown": {
-     "Direct Loans": 10049.89
+     "Typical Private Loan Offer": 4983.79,
+     "Direct Loans": 28955.4
     },
-    "federal_payment": 798.34,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 25,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Typical Private Loan Offer": 1202.12,
+     "Direct Loans": 275.73
     },
-    "principal": 767.69,
+    "principal": 1279,
     "principal_breakdown": {
-     "Direct Loans": 767.69
+     "Typical Private Loan Offer": 1160.59,
+     "Direct Loans": 118.41
     },
-    "interest": 54.6,
+    "interest": 198.85,
     "interest_breakdown": {
-     "Direct Loans": 54.6
+     "Typical Private Loan Offer": 41.53,
+     "Direct Loans": 157.32
     },
-    "balance": 9282.21,
+    "balance": 32660.2,
     "balance_breakdown": {
-     "Direct Loans": 9282.21
+     "Typical Private Loan Offer": 3823.2,
+     "Direct Loans": 28837
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 26,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Typical Private Loan Offer": 1202.12,
+     "Direct Loans": 275.73
     },
-    "principal": 771.86,
+    "principal": 1289.31,
     "principal_breakdown": {
-     "Direct Loans": 771.86
+     "Typical Private Loan Offer": 1170.26,
+     "Direct Loans": 119.05
     },
-    "interest": 50.43,
+    "interest": 188.54,
     "interest_breakdown": {
-     "Direct Loans": 50.43
+     "Typical Private Loan Offer": 31.86,
+     "Direct Loans": 156.68
     },
-    "balance": 8510.36,
+    "balance": 31370.89,
     "balance_breakdown": {
-     "Direct Loans": 8510.36
+     "Typical Private Loan Offer": 2652.94,
+     "Direct Loans": 28717.95
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 27,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Typical Private Loan Offer": 1202.12,
+     "Direct Loans": 275.73
     },
-    "principal": 776.05,
+    "principal": 1299.71,
     "principal_breakdown": {
-     "Direct Loans": 776.05
+     "Typical Private Loan Offer": 1180.01,
+     "Direct Loans": 119.7
     },
-    "interest": 46.24,
+    "interest": 178.14,
     "interest_breakdown": {
-     "Direct Loans": 46.24
+     "Typical Private Loan Offer": 22.11,
+     "Direct Loans": 156.03
     },
-    "balance": 7734.31,
+    "balance": 30071.18,
     "balance_breakdown": {
-     "Direct Loans": 7734.31
+     "Typical Private Loan Offer": 1472.93,
+     "Direct Loans": 28598.25
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 28,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Typical Private Loan Offer": 1202.12,
+     "Direct Loans": 275.73
     },
-    "principal": 780.27,
+    "principal": 1310.2,
     "principal_breakdown": {
-     "Direct Loans": 780.27
+     "Typical Private Loan Offer": 1189.85,
+     "Direct Loans": 120.35
     },
-    "interest": 42.02,
+    "interest": 167.65,
     "interest_breakdown": {
-     "Direct Loans": 42.02
+     "Typical Private Loan Offer": 12.27,
+     "Direct Loans": 155.38
     },
-    "balance": 6954.05,
+    "balance": 28760.98,
     "balance_breakdown": {
-     "Direct Loans": 6954.05
+     "Typical Private Loan Offer": 283.08,
+     "Direct Loans": 28477.9
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 275.73
    },
    {
     "month": 29,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Typical Private Loan Offer": 285.44,
+     "Direct Loans": 1192.41
     },
-    "principal": 784.51,
+    "principal": 1320.76,
     "principal_breakdown": {
-     "Direct Loans": 784.51
+     "Typical Private Loan Offer": 283.08,
+     "Direct Loans": 1037.68
     },
-    "interest": 37.78,
+    "interest": 157.09,
     "interest_breakdown": {
-     "Direct Loans": 37.78
+     "Typical Private Loan Offer": 2.36,
+     "Direct Loans": 154.73
     },
-    "balance": 6169.54,
+    "balance": 27440.22,
     "balance_breakdown": {
-     "Direct Loans": 6169.54
+     "Direct Loans": 27440.22
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1192.41
    },
    {
     "month": 30,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 788.77,
+    "principal": 1328.76,
     "principal_breakdown": {
-     "Direct Loans": 788.77
+     "Direct Loans": 1328.76
     },
-    "interest": 33.52,
+    "interest": 149.09,
     "interest_breakdown": {
-     "Direct Loans": 33.52
+     "Direct Loans": 149.09
     },
-    "balance": 5380.78,
+    "balance": 26111.46,
     "balance_breakdown": {
-     "Direct Loans": 5380.78
+     "Direct Loans": 26111.46
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 31,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 793.05,
+    "principal": 1335.98,
     "principal_breakdown": {
-     "Direct Loans": 793.05
+     "Direct Loans": 1335.98
     },
-    "interest": 29.24,
+    "interest": 141.87,
     "interest_breakdown": {
-     "Direct Loans": 29.24
+     "Direct Loans": 141.87
     },
-    "balance": 4587.73,
+    "balance": 24775.48,
     "balance_breakdown": {
-     "Direct Loans": 4587.73
+     "Direct Loans": 24775.48
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 32,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 797.36,
+    "principal": 1343.24,
     "principal_breakdown": {
-     "Direct Loans": 797.36
+     "Direct Loans": 1343.24
     },
-    "interest": 24.93,
+    "interest": 134.61,
     "interest_breakdown": {
-     "Direct Loans": 24.93
+     "Direct Loans": 134.61
     },
-    "balance": 3790.37,
+    "balance": 23432.25,
     "balance_breakdown": {
-     "Direct Loans": 3790.37
+     "Direct Loans": 23432.25
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 33,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 801.7,
+    "principal": 1350.53,
     "principal_breakdown": {
-     "Direct Loans": 801.7
+     "Direct Loans": 1350.53
     },
-    "interest": 20.59,
+    "interest": 127.32,
     "interest_breakdown": {
-     "Direct Loans": 20.59
+     "Direct Loans": 127.32
     },
-    "balance": 2988.68,
+    "balance": 22081.71,
     "balance_breakdown": {
-     "Direct Loans": 2988.68
+     "Direct Loans": 22081.71
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 34,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 806.05,
+    "principal": 1357.87,
     "principal_breakdown": {
-     "Direct Loans": 806.05
+     "Direct Loans": 1357.87
     },
-    "interest": 16.24,
+    "interest": 119.98,
     "interest_breakdown": {
-     "Direct Loans": 16.24
+     "Direct Loans": 119.98
     },
-    "balance": 2182.63,
+    "balance": 20723.84,
     "balance_breakdown": {
-     "Direct Loans": 2182.63
+     "Direct Loans": 20723.84
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 35,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 810.43,
+    "principal": 1365.25,
     "principal_breakdown": {
-     "Direct Loans": 810.43
+     "Direct Loans": 1365.25
     },
-    "interest": 11.86,
+    "interest": 112.6,
     "interest_breakdown": {
-     "Direct Loans": 11.86
+     "Direct Loans": 112.6
     },
-    "balance": 1372.2,
+    "balance": 19358.58,
     "balance_breakdown": {
-     "Direct Loans": 1372.2
+     "Direct Loans": 19358.58
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 36,
-    "payment": 822.29,
+    "payment": 1477.85,
     "payment_breakdown": {
-     "Direct Loans": 822.29
+     "Direct Loans": 1477.85
     },
-    "principal": 814.83,
+    "principal": 1372.67,
     "principal_breakdown": {
-     "Direct Loans": 814.83
+     "Direct Loans": 1372.67
     },
-    "interest": 7.46,
+    "interest": 105.18,
     "interest_breakdown": {
-     "Direct Loans": 7.46
+     "Direct Loans": 105.18
     },
-    "balance": 557.37,
+    "balance": 17985.91,
     "balance_breakdown": {
-     "Direct Loans": 557.37
+     "Direct Loans": 17985.91
     },
-    "federal_payment": 822.29,
-    "savings": 0
+    "federal_payment": 1477.85
    },
    {
     "month": 37,
-    "payment": 560.4,
+    "payment": 1522.19,
     "payment_breakdown": {
-     "Direct Loans": 560.4
+     "Direct Loans": 1522.19
     },
-    "principal": 557.37,
+    "principal": 1424.47,
     "principal_breakdown": {
-     "Direct Loans": 557.37
+     "Direct Loans": 1424.47
     },
-    "interest": 3.03,
+    "interest": 97.72,
     "interest_breakdown": {
-     "Direct Loans": 3.03
+     "Direct Loans": 97.72
+    },
+    "balance": 16561.45,
+    "balance_breakdown": {
+     "Direct Loans": 16561.45
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 38,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1432.21,
+    "principal_breakdown": {
+     "Direct Loans": 1432.21
+    },
+    "interest": 89.98,
+    "interest_breakdown": {
+     "Direct Loans": 89.98
+    },
+    "balance": 15129.25,
+    "balance_breakdown": {
+     "Direct Loans": 15129.25
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 39,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1439.99,
+    "principal_breakdown": {
+     "Direct Loans": 1439.99
+    },
+    "interest": 82.2,
+    "interest_breakdown": {
+     "Direct Loans": 82.2
+    },
+    "balance": 13689.26,
+    "balance_breakdown": {
+     "Direct Loans": 13689.26
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 40,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1447.81,
+    "principal_breakdown": {
+     "Direct Loans": 1447.81
+    },
+    "interest": 74.38,
+    "interest_breakdown": {
+     "Direct Loans": 74.38
+    },
+    "balance": 12241.45,
+    "balance_breakdown": {
+     "Direct Loans": 12241.45
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 41,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1455.68,
+    "principal_breakdown": {
+     "Direct Loans": 1455.68
+    },
+    "interest": 66.51,
+    "interest_breakdown": {
+     "Direct Loans": 66.51
+    },
+    "balance": 10785.78,
+    "balance_breakdown": {
+     "Direct Loans": 10785.78
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 42,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1463.59,
+    "principal_breakdown": {
+     "Direct Loans": 1463.59
+    },
+    "interest": 58.6,
+    "interest_breakdown": {
+     "Direct Loans": 58.6
+    },
+    "balance": 9322.19,
+    "balance_breakdown": {
+     "Direct Loans": 9322.19
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 43,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1471.54,
+    "principal_breakdown": {
+     "Direct Loans": 1471.54
+    },
+    "interest": 50.65,
+    "interest_breakdown": {
+     "Direct Loans": 50.65
+    },
+    "balance": 7850.66,
+    "balance_breakdown": {
+     "Direct Loans": 7850.66
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 44,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1479.53,
+    "principal_breakdown": {
+     "Direct Loans": 1479.53
+    },
+    "interest": 42.66,
+    "interest_breakdown": {
+     "Direct Loans": 42.66
+    },
+    "balance": 6371.13,
+    "balance_breakdown": {
+     "Direct Loans": 6371.13
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 45,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1487.57,
+    "principal_breakdown": {
+     "Direct Loans": 1487.57
+    },
+    "interest": 34.62,
+    "interest_breakdown": {
+     "Direct Loans": 34.62
+    },
+    "balance": 4883.56,
+    "balance_breakdown": {
+     "Direct Loans": 4883.56
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 46,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1495.66,
+    "principal_breakdown": {
+     "Direct Loans": 1495.66
+    },
+    "interest": 26.53,
+    "interest_breakdown": {
+     "Direct Loans": 26.53
+    },
+    "balance": 3387.9,
+    "balance_breakdown": {
+     "Direct Loans": 3387.9
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 47,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1503.78,
+    "principal_breakdown": {
+     "Direct Loans": 1503.78
+    },
+    "interest": 18.41,
+    "interest_breakdown": {
+     "Direct Loans": 18.41
+    },
+    "balance": 1884.12,
+    "balance_breakdown": {
+     "Direct Loans": 1884.12
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 48,
+    "payment": 1522.19,
+    "payment_breakdown": {
+     "Direct Loans": 1522.19
+    },
+    "principal": 1511.95,
+    "principal_breakdown": {
+     "Direct Loans": 1511.95
+    },
+    "interest": 10.24,
+    "interest_breakdown": {
+     "Direct Loans": 10.24
+    },
+    "balance": 372.17,
+    "balance_breakdown": {
+     "Direct Loans": 372.17
+    },
+    "federal_payment": 1522.19
+   },
+   {
+    "month": 49,
+    "payment": 374.2,
+    "payment_breakdown": {
+     "Direct Loans": 374.2
+    },
+    "principal": 372.18,
+    "principal_breakdown": {
+     "Direct Loans": 372.18
+    },
+    "interest": 2.02,
+    "interest_breakdown": {
+     "Direct Loans": 2.02
     },
     "balance": 0,
     "balance_breakdown": {
      "Direct Loans": 0
     },
-    "federal_payment": 560.4,
-    "savings": 0
+    "federal_payment": 374.2
    }
   ],
   "tuition_covered": null
  },
  "explanation": {
   "kind": "plan",
-  "title": "Borrow $22,591. Repay $29,309 after you graduate. Debt-free by 2034.",
-  "lead": "We suggest you pay ~$780 a month, which is more than the ~$160 minimum, and raise it as your pay grows. That saves $12,776.",
+  "title": "Borrow $49,325. Repay $70,309 after you graduate. Debt-free by 2035.",
+  "lead": "We suggest you pay ~$1,400 a month, which is more than the ~$660 minimum, and raise it as your pay grows. That saves $24,877.",
   "details": [
-   "Paying only the minimum would cost $42,085 in total, $12,776 more.",
-   "Paying the same $304 every month, the lowest fixed amount that works, would cost $36,331 in total."
+   "Paying only the minimum would cost $95,186 in total, $24,877 more.",
+   "Paying the same $656 every month, the lowest fixed amount that works, would cost $93,588 in total."
   ],
   "fixes": []
  },
  "link": {
-  "url": "https://uat.gradbuddy.io/undergrad-planner?plan=H4sIAAAAAAAAA-1aS2_cNhD-KwueWmBA8E1KNwNF3UMPQYKcDEPgSvQuA60kkJQfTfa_F9RKttMkTdNu6hYQPsD0iLPkxyFnRI74Ht2ikgEaUPkexWRD8t2u8l3dHxwqhZJEAhpscF2q6r5LwW_H5PsOlYwQAiimscl17jC0_cPhM2oyq6XRn0RKp5-Fvj9UtmuqbW9D8_i4T3sXKnc_uC66iEp-6qPe960Nce-HiMqr96izmRy6DLZLcWO7ZvORCiB76McuoVKJqQEfq-DqMQTf7VB5Y9vojteAdsE2o828quSn4QI62Hd9QCX61W9dsO3mIsw9vKm962oXYXPpuqnqTRob7061v4wH2_nkXe79ZL3KDkNwtbengRNM-KMdsoGDs9FVwSa3VB7sfdUkn0UGKI7b6Bv_m2uqtrdd5Vq_89vWzQMAFPf9XXXjmkxmUomoTGFcaobgb21yH9cs6sEN9jRbQ2s7VOap75o8FU86zwg8slSSPSmM3RdVJsb9zY0LpxkbQn_rGxeqeeouYhwPrtnMJDdZHwFaGqGAkguH6sHZ3AAlebqG4Ny9j9MCbdw2ofLqGtDBd_4wHqplPH3XPnxsonn1Du0YHyuePXtiXhANaNuH0N-5ULXu1rWoRGPXuDAvFYfgj05SxX4MtZvcZ_5vGW02ZmOTnYaBym5s2zyK_p2rk2uq1D-rOB4BhdzIqf_cfkyZ2e4hPyUffvLB1Wnz9pnNNz-fJuLD62U2Nxcx-jyVtdu8am23-eH1xasfcwOLR4jJHU_9ZtdaKP9J8wjQvEi-1s8RED0XUcnkI1H6HYiycxFVhDEsF6rsO1DlZ6NqqMFUL1z52bkeAaU-2baq-5hQyQpOiuXR7FgNKhmTBcFKAzr0Xdq3D4vzxkz2H431ikqJCYPzFFoWEhsGujCYi_MWhjHMivMWUhEsgKxY8dK4hs--4z-8mfcZmydXfjUFl6sXp_wvG-gxVn4aBNcotkaxFf8BXD9tUba2zbuNM2xRmFKaYgZMKXYq5SzLWRazLGaZzzKfZTbLbJbpLNNJpkYpjTkFqgtNMC-AaqYKrIEqqSSmBVBppMJGAZVUCKwMUCGYwYoD5ZoYrAqgrDACGwGUMakxUUCpZBJzBpRoU2AFlBBRYFNAwQzDjIKRlGCuQGsuMgNVSIGJBEVVgaUAyQ3B2oCQRmPNgeuCYK6BFcZkFowaNpNgmIGUOte--DJYsWLd0vwVEx2fAqbvkgsupmqwvjnDwY6c9jTnKQTFBQdKKBYcCo2VgIJjw6EgYBSmCsy0F9EGC9ACCwOaYClBKaxAMawYSDP9FViBJLkdoTATIFjugesc5zjHkgEr8nMmcpeMYFkAnTQpzSFYY6GA5wTgi0_fihVrlPuagY45N1_XLn49qx7skBPqPsQ05Xo_-bAS-lvXVf2Q_MG2S3NLBI321ne7WDVu6KPP-W7FCCYazlO8uCVXrPg7uP7URe582jfB3mUn-kJAUoaRfOZ4cforVnw7rgEti31ORUwrfY7llAmCKc9n__zxmAlDMNPAKSGY53M2yzk1wQXBQoMoFMGSg5SGTNtZMn2OWT1kxf8az18MLlU2-iZ7idYSEwPnLdZk-ooV34Jnb7D5yg0gd2_rVN34zsd9vhowH4DmOz03zsZ85anajs3OpXwfTBwB1TmfhCgvClkgQHU-ab3t_K0L0aeHTX-zuXR92Hmb798kVKKtrfeu7UO-nFX7AZVIUqVNzkYjQPlaELq8QMffAV2Ytd8MJwAA&sig=8mF0kN2-pIqshmeOsB5Nt_vXPgG7QU9KdQvAL-PvaclOWTLLnuUhdbeM7niRDAjM9i8ZU5JrvNBZlX0r7HZDOg",
+  "url": "https://uat.gradbuddy.io/undergrad-planner?plan=H4sIAAAAAAAAA-1ZXW_cthL9Kws-DwacGX7uW4GLm5cCt2hvn4JAkLW0rWJXWkhaN76J__vFUF47aT7Q2gmSAoUeRhKHw0OeM0Mt9425MVsGczTbN2Ze2mnph6umH7rxUMw2iU8E5thOZViabhyWqb84Lf04mK1Ya8HMy2mnbeVw3I-3hw_duLotp359JFefp3E8NO2way7GdtqZLa1u43Jdpqa8PpZhLvPDGN31uG-n-bo_zmb78o0ZWgVnXkztsMybdtht3nMB0x7G07CYrV_D9nMzle40Tf1wZbaX7X4ud6_AXE3t7tQqrmbpNaIDc2h_GyezNT90nYboh6sa_-eyb5ey2_xSppu-KzrGukZNezxOpevbdXoWrTzMVpdxKu1cmqldyrnx0L5udkuvjwxmPl3M_a7_X9k1-7EdmrLvr_qLfbmHCWa-Hn9vLsuuTO2-usxmu0ync8tx6m_apbzfcnafyrFdOTnu28FsleBhpwv-6PMOgAeUwfOjw2n4pEtFPF5elmnl5TiNN_2uTM09Qf-9PfZdu9_8tILc_Di2w-Y_6m_AnEMRmKVMh-a2tBqGrFJznEp53c9VjLtysZjty1dgDv3QH06H5jyrcdjfvr9Q90o97k_zQ8M77x7xZxvBXIzTNP5epmZfbsrebM1p2JXpXhbFwB8TopnH09SVmir3d1Wc475ZdQNm1y5tnYoqnzWxpvG30i1l1yzjQ4PQ3R2YSQOtGHSMeVF0V7f61r79Vz-Vbtn8-s7qb_69UvL2l3saNz-fCd78VAl-86h85whTBLMOqVl0RvyZyAbMvVI-NcQdGHoutuCEUM7Q6AtC4-dCi44txgds_AWxyRfGJl8Qm3376VT9U2rzPiG5j6ntszXgz4jtmcicJIwf09ozgfFzgYnzKPFjSnsmMnkmssAhoYSP6exZyO7ALOPS7ptunFXOVmzC4M5v74vxzmxdFva6OR7GYbne357r_awon5RELzl6TZ2_tSHKjI6AXIyY_F-3nhkpfzUr0SGD_ecC-wo-kyqfkSkRReQMX8_6jDZ9PcuWkfiTlpNH5741O0_k9KF-fViWXpJkQcvw1awTh4m-on1iTfmn9nxv16vHffOi3beD_lp98r4pFIgxg5C3CbOAkLMOHQhxzqjPlAWD3tgUUTKIzcmijyA2RUEKIDYGj5RAbPABA4FY76JWArFOIgbtJRxR9A1TQFFnsg6TAOecGUMEzilmzMA5hoCegXPwvN54ibXFMWMIwFlswKhvKFvUIFbBROCUvUcHnJLoU6SI2WtlyglZb1SyGTg6Z5EZOBARugDsYvToErA44erLNhFGAraRBZMDyuIT-gQUc_KYCSj4QOg0BYiz9iIJKSMHIGa3NtmYPMYEWVY5x-StTiNIJCQBl5KgDyCSFBul5LScSmSd0jeX3PdxPXXT5RS5qpJjcgmjUp6DoAcONlolkT1FiykBOw6C4oFFXFISmR179A6YXPb6I4it9wFzBMqBCCgFH5VEiiF7FAYKIYnKhnwIojyTC-JRncVn3Ua9Z2QHRC5HjAHIaqH2kCWwJkfiRBoqUibVVLCZkcBlDZxBEgvqPDxjdlqFWZOXk-gu_c2ZeiK_d4-VrR-WMpV5aY5tv3t6eaNIdXUjIYNSHKQaG4BCRpeBQlqzOKEIUIgYXTWkLkHrHAVf2Q5emaHgNJPVkBpZXRhzqEY8UKD6PR-oUh5sHchnTKEaFiCfUB9i7eZjlY3WzlSNVY91OO9qLJfRZqD10IfEqZ6J136UUUVFrCFtrcSqKoZUGxIjQ3QaTSdEUMfWAuTB1Wqq4VRN6AUo1d8gVuXJ-mnyzXXxPVxPrj2Sdc9kYbRRawlGYP1WD8A2qzbrl3MGyq4KKQUtQxTzWlEIharIHFdFuKTJrrsVSa4yEVtZY6pKIqmKsA4DZK9ffino9heTUhkyWgKftVZ4izGCI-0tpNLUrUlFhRyB9YDgm6_6k5i600P3rivzXzsu76d5qee3H_w5Mo03ZWjG49If2v05Znnddktz2Q_9fK1nGuvb8wH2ZWlnPeVvLk67q6JnLj7cgem0lhmSnH02YDrF8OvQ35Rp7pfbzXi5eVHG6apv9aB5MVtz0XbXZT9O-n9E1x-1MyeSYHPWAHoIbl78YMBcm60Zh6ZrD8fTbO7-D34Y1G_2GQAA&sig=L8KQxvod8zD13ZlPx9Aol-ybc1z96lBHKP3u5PRsu1S9b4H4T1enGdNx7ItiQcZjbj-tfmjsbVkGBfSlsbTueA",
   "partner": null,
   "note": "Opens this exact plan on uat.gradbuddy.io, with the student's details but not the family income. The numbers change only if the student changes something."
  },

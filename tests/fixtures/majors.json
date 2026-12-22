@@ -1,0 +1,93 @@
+{
+ "college": {
+  "unit_id": "139959",
+  "name": "University of Georgia"
+ },
+ "degree_type": "bachelors",
+ "majors": [
+  {
+   "cip_code": "52.03",
+   "name": "Accounting and Finance",
+   "family": {
+    "name": "Accounting and Finance",
+    "cip_code": "52.03"
+   },
+   "pay": {
+    "amount": 83581,
+    "basis": {
+     "source": "school_major",
+     "data_year": 2022,
+     "projected_to_year": 2031
+    }
+   },
+   "at_school": true,
+   "offering": "reported"
+  },
+  {
+   "cip_code": "51.05",
+   "name": "Advanced/Graduate Dentistry and Oral Sciences",
+   "family": null,
+   "pay": {
+    "amount": 183572,
+    "basis": {
+     "source": "national_major",
+     "data_year": 2022,
+     "projected_to_year": 2031
+    }
+   },
+   "at_school": false,
+   "offering": "not_offered"
+  },
+  {
+   "cip_code": "01.00",
+   "name": "Agriculture",
+   "family": {
+    "name": "Agriculture",
+    "cip_code": "01.00"
+   },
+   "pay": {
+    "amount": 54468,
+    "basis": {
+     "source": "school_major_modeled",
+     "data_year": 2022,
+     "projected_to_year": 2031
+    }
+   },
+   "at_school": true,
+   "offering": "modeled"
+  },
+  {
+   "cip_code": "51.09",
+   "name": "Allied Health",
+   "family": {
+    "name": "Allied Health",
+    "cip_code": "51.09"
+   },
+   "pay": {
+    "amount": 87870,
+    "basis": {
+     "source": "school_major_modeled",
+     "data_year": 2022,
+     "projected_to_year": 2031
+    }
+   },
+   "at_school": true,
+   "offering": "modeled"
+  },
+  {
+   "cip_code": "04.08",
+   "name": "Architectural History and Criticism",
+   "family": null,
+   "pay": {
+    "amount": 43645,
+    "basis": {
+     "source": "national_major",
+     "data_year": 2022,
+     "projected_to_year": 2031
+    }
+   },
+   "at_school": false,
+   "offering": "not_offered"
+  }
+ ]
+}

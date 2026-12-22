@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Year Two: what each college offer costs over four years</title>
   <meta name="description" content="Compare college aid offers over four years, pull a scholarship out of any year, and see what would flip the cheaper choice.">
   <meta name="theme-color" content="#eef2f3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%2316263f' d='M1 9h3v6H1zM5 7h3v8H5zM9 5h3v10H9zM13 3h2v12h-2z'/></svg>">
   <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <a class="skip" href="#picture">Skip to the four-year picture</a>
+  <a class="skip" href="#picture">Skip to the year-by-year picture</a>
   <header class="top">
     <p class="brand">Year Two</p>
-    <p class="invented" id="invented">This is an invented example. Both colleges and every dollar figure are made up.</p>
+    <p class="invented" id="invented"></p>
+    <nav aria-label="On this page"><a href="#yours">Enter your own offers</a></nav>
   </header>
 
   <main>
     <section class="answer" aria-live="polite" aria-atomic="true">
       <h1 id="answer"></h1>
-      <p id="answer-if" class="answer-if"></p>
-      <p id="answer-year-one" class="answer-note"></p>
+      <p class="answer-if"><span id="answer-if"></span> <span id="answer-year-one" class="answer-note"></span></p>
     </section>
 
     <div class="controls">
@@ -37,27 +38,83 @@
       </div>
     </div>
 
-    <p class="how" id="how">Tap a year of a scholarship to take it away from then on, or drag sideways. A mouse can also pull it up and out. On a keyboard, use the left and right arrows.</p>
+    <p class="how" id="how">Pull a scholarship out: tap its block in a column, or drag its slider below. With a mouse you can lift the block up; with a keyboard, use the arrow keys.</p>
 
     <div class="plates" id="picture" tabindex="-1"></div>
     <p class="reset-row"><button type="button" id="reset" hidden>Put every award back</button></p>
 
-    <section class="flip" aria-labelledby="flip-title">
+    <section class="band" aria-labelledby="flip-title">
       <h2 id="flip-title">What would flip this?</h2>
       <p id="flip-basis"></p>
       <ul id="flip-list" class="flip-list"></ul>
       <p id="flip-price"></p>
-      <h3>Across every combination</h3>
+      <h3>Across many scenarios</h3>
+      <p>Only awards marked “could end” are varied. An award with a condition is marked for you.</p>
+      <label class="check"><input type="checkbox" id="every"><span>Vary every renewing award instead</span></label>
       <div id="shares"></div>
       <p id="share-note" class="small"></p>
     </section>
+
+    <section class="band" id="yours" aria-labelledby="yours-title">
+      <h2 id="yours-title">Your offers</h2>
+      <p>Copy each figure from the offer letter. Loans and work-study are listed, but they never make a college cheaper.</p>
+      <div class="row-actions">
+        <button type="button" id="blank">Start with empty offers</button>
+        <button type="button" id="example">Go back to the example</button>
+      </div>
+      <p class="undo" id="undo" hidden><span id="undo-text"></span> <button type="button" id="undo-button">Undo</button></p>
+      <p id="editor-status" class="status" role="status"></p>
+      <div id="editor"></div>
+      <h3>Share these offers</h3>
+      <p>The link holds the figures after a “#”, a part of the address that browsers do not send to any server. Anyone you give it to can read them.</p>
+      <div class="row-actions"><button type="button" id="share">Make a share link</button><span id="share-status" role="status"></span></div>
+      <input type="text" id="share-out" class="share-out" readonly hidden aria-label="Share link">
+    </section>
+
+    <section class="band" aria-labelledby="loans-title">
+      <h2 id="loans-title">The loan side, from GradBuddy</h2>
+      <p>GradBuddy’s free Plan API can estimate what a real college costs, or suggest how to borrow for the scenario in the picture. Nothing is sent until you press a button. Your name, offer names and award names are never sent.</p>
+      <div class="loan-form">
+        <label class="field"><span>Offer</span><select id="gb-offer"></select></label>
+        <label class="field"><span>Your home state</span><select id="gb-state"></select></label>
+        <label class="field wide"><span>Real college this offer is from</span><select id="gb-college" disabled><option value="">Choose a state first</option></select></label>
+        <label class="field wide"><span>Major</span><select id="gb-major" disabled><option value="">Choose a college first</option></select></label>
+        <label class="field"><span>Family pays a year</span><input type="number" id="gb-parent" min="0" inputmode="numeric" placeholder="0"></label>
+        <label class="check"><input type="checkbox" id="gb-subsidized"><span>My offer includes a subsidized loan</span></label>
+      </div>
+      <p class="small">The plan is for a bachelor’s degree of <span id="gb-years"></span>, at the college you pick, using the prices typed above. A college must be real, so an invented offer borrows the name of the one you choose.</p>
+      <div class="row-actions"><button type="button" id="gb-plan" disabled>Get a loan plan</button></div>
+      <fieldset class="prefill">
+        <legend>Or fill in this college’s estimated prices</legend>
+        <label class="field"><span>Family income a year, only for a grant estimate too</span><input type="number" id="gb-income" min="0" inputmode="numeric" placeholder="leave empty to send 0"></label>
+        <button type="button" id="gb-prefill" disabled>Use GradBuddy’s estimate</button>
+        <p class="small">With the box empty, 0 is sent as a placeholder and only prices are used. Prices replace the ones in the chosen offer.</p>
+      </fieldset>
+      <details><summary>Exactly what would be sent</summary><pre id="gb-sends" tabindex="0"></pre></details>
+      <p id="gb-status" class="status" role="status"></p>
+      <div id="gb-result" class="plan-result" aria-live="polite"></div>
+    </section>
+
+    <section class="band" id="questions" aria-labelledby="questions-title">
+      <p class="print-only print-brand">Year Two: a planning aid, not financial advice.</p>
+      <h2 id="questions-title">Questions to ask the aid office</h2>
+      <div id="print-summary" class="print-only"></div>
+      <div class="row-actions no-print">
+        <button type="button" id="copy-questions">Copy the questions</button>
+        <button type="button" id="print">Print one page</button>
+        <span id="questions-status" role="status"></span>
+      </div>
+      <div id="question-list"></div>
+    </section>
   </main>
+
   <!-- Repeats the answer while the picture is on screen and the headline is not.
        Screen readers already hear the headline change. -->
   <p class="dock" id="dock" aria-hidden="true" hidden></p>
 
   <footer>
-    <p>Year Two is a planning aid, not financial advice. It only knows the figures typed in. Check every one with the college’s aid office.</p>
+    <p><strong>Year Two is a planning aid, not financial advice.</strong> It only knows the figures typed in. It assumes awards stay the same size while prices rise, an ended award does not come back, and every year is full time. It leaves out taxes, fees that change by program, and interest. Check every figure with the college’s aid office.</p>
+    <p><a href="https://github.com/Aarav-Nagar/year-two">Source, sources and how the arithmetic works</a></p>
   </footer>
 
   <noscript><p class="noscript">Year Two needs JavaScript to do the arithmetic.</p></noscript>

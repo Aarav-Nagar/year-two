@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  RATES, yearly, totals, ranking, countScenarios, smallestFlips, combinedFlip, breakEven, rateForMultiplier,
+  RATES, yearly, totals, ranking, countScenarios, smallestFlips, combinedFlip, breakEven,
+  bands, states, renewableAwards, MAX_AWARDS,
 } from '../docs/js/core.js';
 import { exampleOffers } from '../docs/js/example.js';
 
@@ -43,11 +44,45 @@ test('a one-time award counts in year one only', () => {
   assert.deepEqual(yearly(brackenford, 0.03).map((y) => y.free), [8500, 1500, 1500, 1500]);
 });
 
-test('free money above the year-one price is not counted', () => {
+test('free money never counts for more than that year’s price', () => {
   const rich = { name: 'x', tuition: 10000, housing: 0, other: 0,
     lines: [{ id: 'g', type: 'grant', amount: 15000, renews: true }] };
-  assert.deepEqual(yearly(rich, 0.03).map((y) => y.free), [10000, 10000, 10000, 10000]);
-  near(yearly(rich, 0.03)[1].net, 300);
+  const rows = yearly(rich, 0.03);
+  assert.deepEqual(rows.map((y) => Math.round(y.free)), [10000, 10300, 10609, 10927]);
+  assert.deepEqual(rows.map((y) => y.net), [0, 0, 0, 0]);
+  near(rows[1].spare, 15000 - 10300);
+});
+
+test('work-study never counts for more than what is left', () => {
+  const busy = { name: 'x', tuition: 10000, housing: 0, other: 0, lines: [
+    { id: 'g', type: 'grant', amount: 9000, renews: true },
+    { id: 'w', type: 'work', amount: 4000, renews: true }] };
+  const [first] = yearly(busy, 0);
+  assert.deepEqual([first.free, first.earned, first.rest, first.idleWork], [9000, 1000, 0, 3000]);
+});
+
+test('every column’s blocks add up to its price, with nothing negative', () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const offer = randomOffers(seed * 131, { large: true })[0];
+    const ends = Object.fromEntries(offer.lines.map((l, i) => [l.id, 1 + ((seed + i) % 4)]));
+    for (const column of bands(offer, 0.04, ends)) {
+      for (const block of column.blocks) assert.ok(block.value >= -1e-9, `seed ${seed} ${block.kind}`);
+      near(column.blocks.reduce((n, b) => n + b.value, 0), column.price);
+    }
+  }
+});
+
+test('a five-year program: an award that stops after four leaves year five uncovered', () => {
+  const five = { ...quillon, years: 5 };
+  const rows = yearly(five, 0.03);
+  assert.equal(rows.length, 5);
+  assert.equal(rows[4].free, 0);
+  const paid = { ...five, lines: five.lines.map((l) => ({ ...l, upTo: 5 })) };
+  assert.equal(yearly(paid, 0.03)[4].free, 36000);
+  assert.equal(states(paid).length, 25);
+  assert.equal(states(five).length, 16);
+  const gone = bands(five, 0.03)[4].blocks.filter((b) => b.kind === 'gone');
+  assert.deepEqual(gone.map((b) => b.value), [31000, 5000]);
 });
 
 test('smallest flips: two, neither contains the other', () => {
@@ -72,43 +107,49 @@ test('break-even price increase', () => {
   assert.equal(ranking([quillon, brackenford], g + 0.001).best, 1);
 });
 
-test('no break-even when the prices are equal or the crossing is out of range', () => {
-  assert.equal(rateForMultiplier(3.9), null);
-  assert.equal(rateForMultiplier(9), null);
+test('no break-even when the offers never change places', () => {
   assert.deepEqual(breakEven([quillon, { ...quillon, lines: [] }]), []);
 });
 
-test('scenario count for the example', () => {
-  const c = countScenarios([quillon, brackenford]);
-  assert.equal(c.scenarios, 4 ** 3 * RATES.length);
-  assert.equal(c.scenarios, 1088);
-  assert.equal(c.wins[0] + c.wins[1] + c.ties, c.scenarios);
+test('scenario counts for the example, both ways', () => {
+  // Only awards that could end: the Dean's and the Access Grant, 4 x 4 x 17.
+  const marked = countScenarios([quillon, brackenford]);
+  assert.equal(marked.scenarios, 272);
+  const every = countScenarios([quillon, brackenford], { every: true });
+  assert.equal(every.scenarios, 4 ** 3 * RATES.length);
+  assert.equal(every.scenarios, 1088);
+  for (const c of [marked, every]) assert.equal(c.wins[0] + c.wins[1] + c.ties, c.scenarios);
+  // With the Access Grant taken out of play: Quillon wins at 12, 7, 2 and 0 rates.
+  const dean = { ...brackenford, lines: brackenford.lines.map((l) => ({ ...l, couldEnd: false })) };
+  assert.deepEqual(countScenarios([quillon, dean]), { wins: [21, 47], ties: 0, scenarios: 68 });
 });
 
 // --- Independent brute force: its own loops, no helpers from core.js ---
+const bruteYears = (offer) => offer.years ?? 4;
+const bruteLasts = (offer, line) => Math.min(line.upTo ?? 4, bruteYears(offer));
+const bruteAwards = (offer) => offer.lines.filter((l) => l.type === 'grant' && l.renews);
 function bruteNet(offer, rate, kept) {
-  const first = offer.tuition + offer.housing + offer.other;
   let sum = 0;
-  for (let year = 1; year <= 4; year++) {
-    const price = first * (1 + rate) ** (year - 1);
+  for (let year = 1; year <= bruteYears(offer); year++) {
+    const price = (offer.tuition + offer.housing + offer.other) * (1 + rate) ** (year - 1);
     let grants = 0;
     for (const line of offer.lines) {
       if (line.type !== 'grant') continue;
       if (!line.renews && year === 1) grants += line.amount;
-      if (line.renews && year <= (kept[line.id] ?? 4)) grants += line.amount;
+      if (line.renews && year <= Math.min(kept[line.id] ?? 9, bruteLasts(offer, line))) grants += line.amount;
     }
-    sum += price - Math.min(grants, first);
+    sum += Math.max(0, price - grants);
   }
   return sum;
 }
-function bruteStates(offer) {
-  let states = [{}];
-  for (const line of offer.lines.filter((l) => l.type === 'grant' && l.renews)) {
-    states = states.flatMap((s) => [1, 2, 3, 4].map((k) => ({ ...s, [line.id]: k })));
+function bruteStates(offer, every = true) {
+  let all = [{}];
+  for (const line of bruteAwards(offer).filter((l) => every || l.couldEnd || l.condition)) {
+    all = all.flatMap((s) => Array.from({ length: bruteLasts(offer, line) }, (_, i) => ({ ...s, [line.id]: i + 1 })));
   }
-  return states;
+  return all;
 }
-function bruteCount(offers) {
+function bruteCount(offers, every) {
   const wins = offers.map(() => 0);
   let ties = 0;
   let scenarios = 0;
@@ -121,7 +162,7 @@ function bruteCount(offers) {
         if (at.length === 1) wins[at[0]]++; else ties++;
         return;
       }
-      for (const s of bruteStates(offers[i])) walk(i + 1, [...nets, bruteNet(offers[i], step * 0.005, s)]);
+      for (const s of bruteStates(offers[i], every)) walk(i + 1, [...nets, bruteNet(offers[i], step * 0.005, s)]);
     };
     walk(0, []);
   }
@@ -132,36 +173,46 @@ function bruteMinimalFlips(offers, rate) {
   const win = base.indexOf(Math.min(...base));
   const rivals = Math.min(...base.filter((_, i) => i !== win));
   const flipping = bruteStates(offers[win]).filter((s) => bruteNet(offers[win], rate, s) - rivals >= 0.5);
-  const ids = offers[win].lines.filter((l) => l.type === 'grant' && l.renews).map((l) => l.id);
+  const awards = bruteAwards(offers[win]);
   return flipping
-    .filter((s) => !flipping.some((o) => o !== s && ids.every((id) => o[id] >= s[id]) && ids.some((id) => o[id] > s[id])))
-    .map((s) => ids.filter((id) => s[id] < 4).map((id) => `${id}<${s[id] + 1}`).join())
+    .filter((s) => !flipping.some((o) => o !== s && awards.every((a) => o[a.id] >= s[a.id])
+      && awards.some((a) => o[a.id] > s[a.id])))
+    .map((s) => awards.filter((a) => s[a.id] < bruteLasts(offers[win], a)).map((a) => `${a.id}<${s[a.id] + 1}`).join())
     .sort();
 }
 
-function randomOffers(seed) {
+// "large" makes grants and work-study big enough to pass the price.
+function randomOffers(seed, { large = false, years = 4 } = {}) {
   let x = seed;
   const rnd = (n) => { x = (x * 48271) % 2147483647; return x % n; };
   const count = 2 + rnd(2);
+  const unit = large ? 4000 : 1000;
   return Array.from({ length: count }, (_, o) => ({
     name: `o${o}`,
+    years,
     // round figures, so exact ties happen too
     tuition: 1000 * (10 + rnd(6)),
     housing: 1000 * (8 + rnd(3)),
     other: 2000,
     lines: Array.from({ length: rnd(4) }, (_, i) => ({
-      id: `o${o}-${i}`, type: rnd(5) === 0 ? 'work' : 'grant', amount: 1000 * (1 + rnd(9)), renews: rnd(4) !== 0,
+      id: `o${o}-${i}`, type: rnd(5) === 0 ? 'work' : 'grant', amount: unit * (1 + rnd(9)),
+      renews: rnd(4) !== 0, upTo: rnd(2) ? 4 : 5, couldEnd: rnd(2) === 0,
     })),
   }));
 }
 
+// Four-year, five-year and oversized offers.
+const variety = (seed, n) => randomOffers(seed * n, { years: seed % 3 === 0 ? 5 : 4, large: seed % 4 === 0 });
+
 test('counting matches brute force on 60 random sets of offers', () => {
   let tied = 0;
   for (let seed = 1; seed <= 60; seed++) {
-    const offers = randomOffers(seed * 7919);
-    const { wins, ties, scenarios } = countScenarios(offers);
-    assert.deepEqual({ wins, ties, scenarios }, bruteCount(offers), `seed ${seed}`);
-    tied += ties;
+    const offers = variety(seed, 7919);
+    for (const every of [false, true]) {
+      const counted = countScenarios(offers, { every });
+      assert.deepEqual(counted, bruteCount(offers, every), `seed ${seed}, every ${every}`);
+      tied += counted.ties;
+    }
   }
   assert.ok(tied > 0, 'no ties were compared');
 });
@@ -169,7 +220,7 @@ test('counting matches brute force on 60 random sets of offers', () => {
 test('smallest flips match brute force', () => {
   let checked = 0;
   for (let seed = 1; seed <= 200; seed++) {
-    const offers = randomOffers(seed * 104729);
+    const offers = variety(seed, 104729);
     const result = smallestFlips(offers, 0.03);
     if (result.base.tie) continue;
     const got = result.flips.map((f) => f.lost.map((l) => `${l.id}<${l.beforeYear}`).join()).sort();
@@ -250,4 +301,19 @@ test('combined flips match brute force', () => {
     compared++;
   }
   assert.ok(compared > 10, `only ${compared} compared`);
+});
+
+test('the largest offers still search quickly', () => {
+  const big = (name, tuition) => ({ name, years: 5, tuition, housing: 12000, other: 3000,
+    lines: Array.from({ length: MAX_AWARDS }, (_, i) => (
+      { id: `${name}${i}`, type: 'grant', amount: 2000 + 100 * i, renews: true, upTo: 5 })) });
+  const offers = [big('a', 30000), big('b', 31000), big('c', 32000), big('d', 33000)];
+  assert.equal(renewableAwards(offers[0]).length, 5);
+  const start = performance.now();
+  smallestFlips(offers, 0.03);
+  combinedFlip(offers, 0.03);
+  countScenarios(offers, { every: true });
+  const ms = performance.now() - start;
+  assert.ok(ms < 4000, `${ms} ms`);
+  assert.ok(Number.isSafeInteger(countScenarios(offers, { every: true }).scenarios));
 });

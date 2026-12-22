@@ -1,44 +1,26 @@
 {
  "partner": "year-two",
- "fill_defaults": false,
+ "limit_payments_practical": false,
  "person": {
   "college": 139959,
-  "major": "24.01",
+  "major": "52.03",
   "degree_type": "bachelors",
   "state": "GA",
-  "tuition": 11000,
-  "room_and_board": 11000,
+  "family_income": 0,
+  "tuition": 14000,
+  "room_and_board": 12000,
   "other_expenses": 3000,
-  "starting_income": 46505,
-  "parent_contribution": 2000,
-  "student_employment_contribution": 2500,
-  "graduation_time": 4,
-  "income_appreciation": 0.03,
-  "tuition_increase_rate": 0.03,
-  "max_dti": 0.2,
-  "subsidized_loan_eligible": false,
-  "show_federal_loans": true,
-  "show_private_loans": true,
-  "federal_repayment_plan": "standard",
-  "federal_subsidized_rate": 0.0652,
-  "federal_unsubsidized_rate": 0.0652,
-  "loan_offers": [
-   {
-    "provider_name": "Assumed private loan",
-    "rate": 0.1,
-    "term_years": 10
-   }
-  ],
-  "preexisting_debt": [],
-  "minimum_payment_only": false,
-  "show_parent_plus": false,
-  "parent_plus_rate": 0.0907,
   "scholarships": [
    {
     "name": "Grants and scholarships",
-    "amount": 64000,
+    "amount": 52000,
     "is_recurring": false
    }
-  ]
+  ],
+  "student_employment_contribution": 2000,
+  "parent_contribution": 3000,
+  "graduation_time": 4,
+  "tuition_increase_rate": 0.03,
+  "subsidized_loan_eligible": false
  }
 }

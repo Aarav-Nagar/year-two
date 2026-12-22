@@ -1,0 +1,26 @@
+{
+ "partner": "year-two",
+ "limit_payments_practical": false,
+ "person": {
+  "college": 139959,
+  "major": "52.03",
+  "degree_type": "bachelors",
+  "state": "GA",
+  "family_income": 0,
+  "tuition": 42000,
+  "room_and_board": 12000,
+  "other_expenses": 3000,
+  "scholarships": [
+   {
+    "name": "Grants and scholarships",
+    "amount": 13000,
+    "is_recurring": false
+   }
+  ],
+  "student_employment_contribution": 2000,
+  "parent_contribution": 0,
+  "graduation_time": 4,
+  "tuition_increase_rate": 0.03,
+  "subsidized_loan_eligible": false
+ }
+}

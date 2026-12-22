@@ -1,40 +1,45 @@
 // Turns core.js results into plain sentences. No page code.
-import { ranking, renewableAwards, totals, yearly, YEARS } from './core.js';
+import { firstYearPrice, paysFor, ranking, renewableAwards, totals, yearly, yearsOf } from './core.js';
 
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 export const money = (n) => dollars.format(Math.round(n));
 // "$16.5k" for tight spaces
 export const short = (n) => (n < 1000 ? money(n) : `$${Math.round(n / 100) / 10}k`);
 export const percent = (rate, digits = 1) => `${Number((rate * 100).toFixed(digits))}%`;
-export const yearWord = (n) => ['one', 'two', 'three', 'four'][n - 1];
+export const yearWord = (n) => ['one', 'two', 'three', 'four', 'five'][n - 1];
 
 export const theAward = (name) => (/^the\s/i.test(name) ? name : `the ${name}`);
 const sentenceCase = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const span = (offers) => `${yearWord(yearsOf(offers[0]))} years`;
 
 export function list(items) {
   if (items.length < 2) return items.join('');
   return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 }
 
+export const unpriced = (offers) => offers.some((o) => firstYearPrice(o) <= 0);
+
 // Differences are taken between rounded totals, so they match the figures on screen.
 const roundedGap = (r) => Math.round(r.nets[r.second]) - Math.round(r.nets[r.best]);
 
 export function verdict(offers, rate, ends = {}) {
+  if (unpriced(offers)) return 'Type in each offer’s prices to compare them.';
   const r = ranking(offers, rate, ends);
-  if (r.tie) return `${offers[r.best].name} and ${offers[r.second].name} come to the same amount over four years.`;
+  if (r.tie) return `${offers[r.best].name} and ${offers[r.second].name} come to the same amount over ${span(offers)}.`;
   const next = offers.length > 2 ? ` than the next best, ${offers[r.second].name},` : '';
-  return `${offers[r.best].name} is ${money(roundedGap(r))} cheaper${next} over four years.`;
+  return `${offers[r.best].name} is ${money(roundedGap(r))} cheaper${next} over ${span(offers)}.`;
 }
 
 export function lostAwards(offers, ends) {
   return offers.flatMap((o) => renewableAwards(o)
-    .filter((a) => (ends[a.id] ?? YEARS) < YEARS)
+    .filter((a) => (ends[a.id] ?? Infinity) < paysFor(a, yearsOf(o)))
     .map((a) => ({ name: a.name, beforeYear: ends[a.id] + 1 })));
 }
 
 const goneClause = (lost) => list(lost.map((l) => `${theAward(l.name)} gone from year ${yearWord(l.beforeYear)}`));
 
 export function headline(offers, rate, ends, flips) {
+  if (unpriced(offers)) return { main: verdict(offers, rate), second: '' };
   const lost = lostAwards(offers, ends);
   if (lost.length) {
     return {
@@ -54,6 +59,7 @@ export function headline(offers, rate, ends, flips) {
 }
 
 export function yearOneNote(offers, rate, ends = {}) {
+  if (unpriced(offers)) return '';
   const first = offers.map((o) => yearly(o, rate, ends)[0].net);
   const cheapest = first.indexOf(Math.min(...first));
   const overall = ranking(offers, rate, ends);
@@ -87,12 +93,17 @@ export function priceSentence(offers, points) {
 
 export function offerSummary(offer, rate, ends) {
   const t = totals(offer, rate, ends);
+  const rows = yearly(offer, rate, ends);
   const earned = Math.round(t.earned);
+  const notes = [];
+  if (t.spare >= 1) notes.push(`${money(t.spare)} of the free money is more than the price in that year, so it is not counted.`);
+  if (t.idleWork >= 1) notes.push(`${money(t.idleWork)} of the work-study is more than what is left to pay, so it is not counted.`);
   return {
     net: money(t.net),
     split: earned
       ? `You would earn ${money(earned)} of it by working and pay or borrow ${money(Math.round(t.net) - earned)}.`
       : 'You pay or borrow all of it.',
-    yearOne: money(yearly(offer, rate, ends)[0].net),
+    yearOne: money(rows[0].net),
+    notes,
   };
 }
