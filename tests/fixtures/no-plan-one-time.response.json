@@ -1,0 +1,423 @@
+{
+ "version": "2026.11.09",
+ "engine": "highs-wasm",
+ "person": {
+  "starting_income": 46505,
+  "parent_contribution": 0,
+  "student_employment_contribution": 2500,
+  "tuition": 24000,
+  "room_and_board": 13000,
+  "other_expenses": 3000,
+  "scholarships": [
+   {
+    "name": "Grants and scholarships",
+    "amount": 32000,
+    "is_recurring": false
+   }
+  ],
+  "graduation_time": 4,
+  "major": "Liberal Arts and Sciences, General Studies and Humanities",
+  "income_appreciation": 0.03,
+  "tuition_increase_rate": 0.03,
+  "max_dti": 0.2,
+  "subsidized_loan_eligible": false,
+  "show_federal_loans": true,
+  "show_private_loans": true,
+  "federal_repayment_plan": "standard",
+  "federal_subsidized_rate": 0.0652,
+  "federal_unsubsidized_rate": 0.0652,
+  "loan_offers": [
+   {
+    "provider_name": "Assumed private loan",
+    "rate": 0.1,
+    "term_years": 10
+   }
+  ],
+  "preexisting_debt": [],
+  "minimum_payment_only": false,
+  "show_parent_plus": false,
+  "parent_plus_rate": 0.0907,
+  "borrower_level": "undergraduate",
+  "starting_income_source": {
+   "source": "provided",
+   "data_year": null,
+   "projected_to_year": null
+  }
+ },
+ "context": {
+  "college_id": "139959",
+  "college_name": "University of Georgia",
+  "degree_type": "bachelors",
+  "cip_code": "24.01",
+  "state": "GA",
+  "major_family": null
+ },
+ "defaults": null,
+ "payment_limit": {
+  "limit_payments_practical": false,
+  "guideline_share": 0.2,
+  "practical_share": null,
+  "living_state": null,
+  "living_metro": null,
+  "applied": false
+ },
+ "outcome": {
+  "kind": "no-plan",
+  "reason": "over-budget",
+  "problem": "over-budget",
+  "borrowed_if_funded": {
+   "borrowed": 125345,
+   "borrowed_by_year": [
+    29500,
+    30700,
+    31936,
+    33209
+   ],
+   "existing_debt": 0,
+   "loans": []
+  },
+  "college_years": 4,
+  "minimum_feasible_budget": 1934,
+  "unfunded_amount": null,
+  "gap_note": null
+ },
+ "result": {
+  "borrowing_strategy": {},
+  "total_cost": 0,
+  "total_borrowed": 0,
+  "monthly_payments": {},
+  "total_monthly_payments": [],
+  "monthly_balances": {},
+  "monthly_interest_paid": {},
+  "success": false,
+  "error": "No plan fit: the monthly payments may be more than the budget allows.",
+  "minimum_monthly_payment": 1933.98,
+  "first_year_income": 46505,
+  "minimum_feasible_budget": 1934,
+  "exact_finished": true
+ },
+ "minimum": {
+  "borrowing_strategy": {},
+  "total_cost": 0,
+  "total_borrowed": 0,
+  "monthly_payments": {},
+  "total_monthly_payments": [],
+  "monthly_balances": {},
+  "monthly_interest_paid": {},
+  "success": false,
+  "error": "No plan fit: the monthly payments may be more than the budget allows.",
+  "minimum_monthly_payment": 1933.98,
+  "first_year_income": 46505,
+  "minimum_feasible_budget": 1934,
+  "exact_finished": true
+ },
+ "lowest_fixed_payment": {
+  "monthly_payment": 1934,
+  "share_of_salary": 0.499,
+  "result": {
+   "borrowing_strategy": {
+    "0|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 5441.87,
+     "year": 0,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "0|Assumed private loan|Standard Repayment Plan": {
+     "amount": 24058.14,
+     "year": 0,
+     "source": "Assumed private loan",
+     "plan": "Standard Repayment Plan"
+    },
+    "1|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 6431.3,
+     "year": 1,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "1|Assumed private loan|Standard Repayment Plan": {
+     "amount": 24268.71,
+     "year": 1,
+     "source": "Assumed private loan",
+     "plan": "Standard Repayment Plan"
+    },
+    "2|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 7420.73,
+     "year": 2,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "2|Assumed private loan|Standard Repayment Plan": {
+     "amount": 24515.28,
+     "year": 2,
+     "source": "Assumed private loan",
+     "plan": "Standard Repayment Plan"
+    },
+    "3|Direct Unsubsidized Federal|Standard Repayment Plan": {
+     "amount": 7420.73,
+     "year": 3,
+     "source": "Direct Unsubsidized Federal",
+     "plan": "Standard Repayment Plan"
+    },
+    "3|Assumed private loan|Standard Repayment Plan": {
+     "amount": 25788.36,
+     "year": 3,
+     "source": "Assumed private loan",
+     "plan": "Standard Repayment Plan"
+    }
+   },
+   "total_cost": 246488.54,
+   "total_borrowed": 125345.12,
+   "monthly_payments": {
+    "Direct Unsubsidized Federal|Standard Repayment Plan": [
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73,
+     275.73
+    ],
+    "Assumed private loan|Standard Repayment Plan": [
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27,
+     1658.27
+    ]
+   },
+   "total_monthly_payments": [
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934,
+    1934
+   ],
+   "monthly_balances": {
+    "Direct Unsubsidized Federal|Standard Repayment Plan": [
+     31612.9,
+     31508.93,
+     31404.4,
+     31299.3,
+     31193.63,
+     31087.39,
+     30980.57,
+     30873.16,
+     30765.18,
+     30656.61,
+     30547.44,
+     30437.69,
+     30327.34,
+     30216.38,
+     30104.83,
+     29992.67,
+     29879.9,
+     29766.52,
+     29652.52,
+     29537.9,
+     29422.66,
+     29306.79,
+     29190.3,
+     29073.17
+    ],
+    "Assumed private loan|Standard Repayment Plan": [
+     125481.99,
+     124869.4,
+     124251.71,
+     123628.87,
+     123000.84,
+     122367.58,
+     121729.04,
+     121085.18,
+     120435.95,
+     119781.31,
+     119121.22,
+     118455.63,
+     117784.49,
+     117107.75,
+     116425.38,
+     115737.32,
+     115043.53,
+     114343.96,
+     113638.55,
+     112927.27,
+     112210.06,
+     111486.88,
+     110757.66,
+     110022.37
+    ]
+   },
+   "monthly_interest_paid": {
+    "Direct Unsubsidized Federal|Standard Repayment Plan": [
+     171.76,
+     171.2,
+     170.63,
+     170.06,
+     169.49,
+     168.91,
+     168.33,
+     167.74,
+     167.16,
+     166.57,
+     165.97,
+     165.38,
+     164.78,
+     164.18,
+     163.57,
+     162.96,
+     162.35,
+     161.73,
+     161.11,
+     160.49,
+     159.86,
+     159.23,
+     158.6,
+     157.96
+    ],
+    "Assumed private loan|Standard Repayment Plan": [
+     1045.68,
+     1040.58,
+     1035.43,
+     1030.24,
+     1025.01,
+     1019.73,
+     1014.41,
+     1009.04,
+     1003.63,
+     998.18,
+     992.68,
+     987.13,
+     981.54,
+     975.9,
+     970.21,
+     964.48,
+     958.7,
+     952.87,
+     946.99,
+     941.06,
+     935.08,
+     929.06,
+     922.98,
+     916.85
+    ]
+   },
+   "success": true,
+   "federal_repayment_plan": "standard",
+   "minimum_feasible_budget": 1934
+  }
+ },
+ "headline": {
+  "kind": "infeasible",
+  "borrowed": {
+   "borrowed": 125345,
+   "borrowed_by_year": [
+    29500,
+    30700,
+    31936,
+    33209
+   ],
+   "existing_debt": 0,
+   "loans": []
+  },
+  "college_years": 4
+ },
+ "model": null,
+ "explanation": {
+  "kind": "no-plan",
+  "title": "Paying this back would take more than your budget",
+  "lead": "You'd borrow $125,345 for college, and paying it back takes at least $1,940 a month. That is more than your budget.",
+  "details": [
+   "With a $46,505 starting salary, we budget 20% of it for loan payments, about $775 a month. This plan's loans would need about $1,940 a month. Keeping loan payments to about 20% of your salary before taxes leaves room for rent, food and savings.",
+   "At that payment, the loans would be paid off in 2042, for $246,489 in total."
+  ],
+  "reason": "You might have trouble repaying: the minimum payments on these loans are more than your budget. The Loans step has a few ways to fix that.",
+  "gap": {
+   "kind": "monthly",
+   "budget": 775,
+   "need": 1940,
+   "gap": 1165
+  },
+  "fixes": [
+   {
+    "key": "earn",
+    "title": "Earn or save while in school",
+    "body": "A part-time or summer job, or new scholarships, shrinks what you borrow and the interest on it.",
+    "amount": "About $15,500 more a year from family, work or scholarships closes the gap."
+   },
+   {
+    "key": "school",
+    "title": "Same major, different school",
+    "body": "In-state public schools tend to be the cheapest. A school that gives more grant aid at your family's income, or a community college for the first two years, means borrowing less."
+   },
+   {
+    "key": "major",
+    "title": "Different major, same school",
+    "body": "A major with higher early-career pay raises what you can afford to borrow."
+   }
+  ]
+ },
+ "link": {
+  "url": "https://uat.gradbuddy.io/undergrad-planner?plan=H4sIAAAAAAAAA3VUS28bOQz-KwLPWsOPOI11yyl7WPTS9lQUAmdEe1hopAElOfEG_u8LzSNOUuxtxI-Pjx_JeYUzmK2GAcwrpIySOZwshzb2BObufr_eaxhQKGTbxpCFm5I5BjBrDSkXVwHqBx8v_Z8-2_16rSEXnp936_qWGHuLwdkmojgwm91ojrkjsfQyUEiUwEzW1HbRo6SOhwTm5ysErMzgSTDkpDA49cFFA_axhAxmtx0TcLJCbRHhcAJzRJ_o-kvDSdAVrLxs5rFXDT3-jgIG_uGGBL16lLnCt5YptJS0eqIwQt9ycUwT-nfpMXBmqtUn6SwOg1DLOGu1Wu_edKjqCmEiK5hpAXt8sS5zfW41pNIkdvwvOesjBkueT9x4mhvQkLr4bI_kKpnRJYHJUhZkED5jpo_I4i404DStwWMAU-ceXB3FzecdgTeW9_vtzaGE_3UZGcfjkWSa2CDxzI7EzqN7TKn05NRMUlV_0LAk2WjIJL29ENYEm3Ud1yBEL5zG7XTUZDA_f2noOXBferv0E4O_fJRoXt3Bl_QGvLPdmB_WXzQ0USQ-k1hPZ_JgoARHMq8Kgf58ITbFIi2NtzN_Ld1WMR1mHNsAE4r3tYv4m9pMzub4DrheNUhNMtWv-VOuzE4XMK9XDTlm9LaNKY93Nz1nsm409THkzl8WJdL7uD-xUbvZ2qDHuttTxGLlkEkoZTsguwlKpW0p3WQkkfFavkZV90gdOa_U947UnEMt9VSPF9VUu5DKHQZ1iUVUU9yJskLv43Naqe9yUah8lf-v2ul41tHrKQzZaRVFoer41JEsyZXnnvMKbrvwqVswm8Nutzo8aDiypDzK_vkHt8QeCVM9MztxG2PvNNALttkeOXDqqt71nK4a2qoMbHaHw_4AGtp6Sj8Cn0kS54uKR_VEUU6MdRUyGGiw7chHqf-JlgcwsN_cf3nY7x7WoKFuKDw9wvU_gMdrmZQFAAA&sig=Dg1_ckeI-MoQWVEkSVhFyN-QU19E4J6LlgrPBg5_11LmxJiMHSB7oujEifTKDq0Rn63JNXkgqM1qNayuv-CY9g",
+  "partner": null,
+  "note": "Opens this exact plan on uat.gradbuddy.io, with the student's details but not the family income. The numbers change only if the student changes something."
+ },
+ "partner_note": "Thanks for telling us who you are. \"year-two\" isn't registered for co-branding, so this is a plain GradBuddy link. To put your name on it, email hello@gradbuddy.io.",
+ "solver": {
+  "timed_out": false,
+  "exhaustive": true
+ }
+}
