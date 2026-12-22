@@ -1,7 +1,7 @@
 // The GradBuddy panel: pick a real college, then either fill in its estimated prices
 // or ask for a loan plan for the scenario now in the picture.
 import { call, planRequest, prefillRequest, readPlan, readPrefill } from './gradbuddy.js';
-import { lostAwards, money, percent, yearWord } from './words.js';
+import { lostAwards, money, percent, theAward, yearWord } from './words.js';
 import { yearsOf } from './core.js';
 
 const STATES = 'AL AK AZ AR CA CO CT DC DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA PR RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
@@ -127,10 +127,10 @@ export function buildLoans({ getState, onPrefill }) {
     const heading = document.createElement('h3');
     heading.textContent = plan.title;
     const nodes = [
-      line(`For ${current.name}${lost.length ? `, with ${lost.map((l) => `${l.name} gone from year ${yearWord(l.beforeYear)}`).join(' and ')}` : ', with every award kept'}. The words below are GradBuddy’s.`, 'small'),
+      line(`For ${current.name}${lost.length ? `, with ${lost.map((l) => `${theAward(l.name)} gone from year ${yearWord(l.beforeYear)}`).join(' and ')}` : ', with every award kept'}. The words below are GradBuddy’s.`, 'small'),
       heading, line(plan.lead),
     ];
-    if (plan.borrowed !== null) nodes.push(line(`Total borrowed: ${money(plan.borrowed)}.`, 'figure'));
+    if (plan.borrowed !== null) nodes.push(line(`${plan.kind === 'no-plan' ? 'You would need to borrow' : 'Total borrowed'}: ${money(plan.borrowed)}.`, 'figure'));
     if (plan.monthly !== null) nodes.push(line(`Suggested first monthly payment: ${money(plan.monthly)}.`, 'figure'));
     if (made.averagedGrants) {
       nodes.push(line('Averaged: GradBuddy cannot take an award that changes partway, so it was given the same total of free money spread evenly over every year. The total is right; the borrowing in each year, the loan mix and the interest can differ.', 'caution'));
