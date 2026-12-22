@@ -55,7 +55,7 @@ test('smallest flips: two, neither contains the other', () => {
   assert.deepEqual(flips.map((f) => f.lost.map((l) => [l.id, l.beforeYear])),
     [[['q-dean', 3]], [['q-founders', 4]]]);
   assert.equal(flips[0].winner, 1);
-  near(flips[0].gap, 108650.37 - 104141.556);
+  assert.equal(flips[0].gap, 108650 - 104142);
 });
 
 test('losing the Dean’s award only in year four is not enough', () => {

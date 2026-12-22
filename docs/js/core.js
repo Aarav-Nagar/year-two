@@ -137,7 +137,8 @@ export function smallestFlips(offers, rate) {
         lost,
         dollars: lost.reduce((n, l) => n + l.dollars, 0),
         winner: base.second,
-        gap: s.net - target,
+        // between rounded totals, so it matches the figures on screen
+        gap: Math.round(s.net) - Math.round(target),
       };
     })
     .sort((a, b) => a.lost.length - b.lost.length || a.dollars - b.dollars);

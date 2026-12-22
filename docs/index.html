@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year Two: what each college offer costs over four years</title>
+  <meta name="description" content="Compare college aid offers over four years, pull a scholarship out of any year, and see what would flip the cheaper choice.">
+  <meta name="theme-color" content="#eef2f3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%2316263f' d='M1 9h3v6H1zM5 7h3v8H5zM9 5h3v10H9zM13 3h2v12h-2z'/></svg>">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#picture">Skip to the four-year picture</a>
+  <header class="top">
+    <p class="brand">Year Two</p>
+    <p class="invented" id="invented">This is an invented example. Both colleges and every dollar figure are made up.</p>
+  </header>
+
+  <main>
+    <section class="answer" aria-live="polite" aria-atomic="true">
+      <h1 id="answer"></h1>
+      <p id="answer-if" class="answer-if"></p>
+      <p id="answer-year-one" class="answer-note"></p>
+    </section>
+
+    <div class="controls">
+      <ul class="legend" aria-label="What the colours and patterns mean">
+        <li><span class="key free"></span>Free money</li>
+        <li><span class="key earned"></span>You earn it by working</li>
+        <li><span class="key rest"></span>You pay or borrow it</li>
+      </ul>
+      <div class="rate">
+        <label for="rate">Prices rise each year by <output id="rate-out" for="rate">3%</output></label>
+        <input id="rate" type="range" min="0" max="8" step="0.5" value="3">
+      </div>
+    </div>
+
+    <p class="how" id="how">Tap a year of a scholarship to take it away from then on, or drag sideways. A mouse can also pull it up and out.</p>
+
+    <div class="plates" id="picture" tabindex="-1"></div>
+    <p class="reset-row"><button type="button" id="reset" hidden>Put every award back</button></p>
+
+    <section class="flip" aria-labelledby="flip-title">
+      <h2 id="flip-title">What would flip this?</h2>
+      <p id="flip-basis"></p>
+      <ul id="flip-list" class="flip-list"></ul>
+      <p id="flip-price"></p>
+      <h3>Across every combination</h3>
+      <div id="shares"></div>
+      <p id="share-note" class="small"></p>
+    </section>
+  </main>
+  <!-- Repeats the answer while the picture is on screen and the headline is not.
+       Screen readers already hear the headline change. -->
+  <p class="dock" id="dock" aria-hidden="true" hidden></p>
+
+  <footer>
+    <p>Year Two is a planning aid, not financial advice. It only knows the figures typed in. Check every one with the college’s aid office.</p>
+  </footer>
+
+  <noscript><p class="noscript">Year Two needs JavaScript to do the arithmetic.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
