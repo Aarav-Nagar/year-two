@@ -9,6 +9,21 @@ const open = async (page, hash = '') => {
   await page.goto(`/${hash}`);
   await expect(page.locator('html[data-ready]')).toHaveCount(1);
 };
+
+test('one renewal dollar changes the winner while the actual offer stays put', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await open(page);
+  const before = await page.locator('#answer').textContent();
+  const verdict = page.locator('#renewal-result');
+  await expect(verdict).toContainText('Quillon University costs $1.19 less');
+  await page.locator('[data-amount="3169"]').click();
+  await expect(verdict).toContainText('Brackenford State costs $1.81 less');
+  await expect(page.locator('#answer')).toHaveText(before);
+  await expect(page.locator('#renewal-choices [aria-pressed=true]')).toHaveText('$3,169');
+  await page.locator('[data-amount="5000"]').click();
+  await expect(verdict).toContainText('$98,650.37');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
 const dean = (page) => page.getByRole('slider', { name: /Dean’s Scholarship/ });
 const slab = (page, year) => page.locator(`.slab[data-award="q-dean"][data-year="${year}"]`);
 const middle = async (locator) => {

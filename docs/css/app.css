@@ -183,6 +183,9 @@ button:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
 .flip-list { list-style: none; margin: 8px 0 18px; padding: 0; }
 .flip-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .flip-list p { flex: 1 1 28ch; font-size: 1.1rem; }
+#renewal { max-width: 72ch; overflow-wrap: anywhere; }
+#renewal-choices { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+#renewal-choices [aria-pressed="true"] { background: var(--ink); color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
 
 .check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }

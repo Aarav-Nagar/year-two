@@ -1,5 +1,5 @@
 import {
-  breakEven, combinedFlip, countScenarios, couldEnd, renewableAwards, smallestFlips, RATES,
+  breakEven, combinedFlip, countScenarios, couldEnd, renewableAwards, renewalFloor, smallestFlips, RATES,
 } from './core.js';
 import { exampleOffers, EXAMPLE_RATE } from './example.js';
 import { buildPicture } from './picture.js';
@@ -9,7 +9,7 @@ import { decodeShare, encodeShare } from './share.js';
 import { questionList, questionsAsText } from './questions.js';
 import {
   combinedSentence, flipSentence, headline, percent, priceSentence, unpriced, yearOneNote, verdict,
-  offerSummary, lostAwards,
+  money, offerSummary, lostAwards,
 } from './words.js';
 import { el } from './dom.js';
 
@@ -86,11 +86,39 @@ function flipItem(sentence, ends, rate) {
   return item;
 }
 
+// This comparison always starts from the original letters. It never edits them.
+function renderRenewal(scenario) {
+  $('renewal').hidden = !scenario;
+  if (!scenario) return;
+  const { winner, rival, grant, until, minimum, target, choices } = scenario;
+  const period = until === 2 ? 'year two' : `years 2 through ${until}`;
+  const name = winner.name || 'The lower-cost offer', other = rival.name || 'The other offer';
+  $('renewal-rule').textContent = `Keep the full ${money(grant.amount)} from ${name}’s ${grant.name || 'grant'} in year one. `
+    + `How much would it need to pay each year in ${period} for ${name} to stay cheaper? All other awards stay as written.`;
+  const group = $('renewal-choices');
+  const dollars = value => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  function show(choice) {
+    for (const node of group.children) node.setAttribute('aria-pressed', String(+node.dataset.amount === choice.amount));
+    const call = choice.tie ? 'A tie within 50 cents.' :
+      `${choice.gap > 0 ? name : other} costs ${dollars(Math.abs(choice.gap))} less.`;
+    $('renewal-result').replaceChildren(el('strong', {}, call),
+      ` Over the degree, ${name} costs ${dollars(choice.total)} and ${other} costs ${dollars(target)}. `
+      + `The smallest whole-dollar renewal that keeps ${name} ahead is ${money(minimum)}.`);
+  }
+  group.replaceChildren(...choices.map(choice => {
+    const button = el('button', { type: 'button', 'data-amount': choice.amount }, money(choice.amount));
+    button.addEventListener('click', () => show(choice));
+    return button;
+  }));
+  show(choices[1]);
+}
+
 // Measured from the offers as written, so it only changes with the offers or the
 // price increase, not while an award is dragged.
 function renderFlips() {
   const { offers, rate } = state;
   if (unpriced(offers)) {
+    renderRenewal(null);
     flips = [];
     $('flip-basis').textContent = 'Type in each offer’s prices first.';
     $('flip-list').replaceChildren();
@@ -98,6 +126,7 @@ function renderFlips() {
     return;
   }
   const found = smallestFlips(offers, rate);
+  renderRenewal(renewalFloor(offers, rate));
   flips = found.flips;
   $('flip-basis').textContent = `Starting from the offers as written, with prices rising ${percent(rate)} a year, `
     + (flips.length ? 'these are the smallest changes that make a different offer cheapest:'

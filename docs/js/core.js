@@ -38,6 +38,40 @@ function received(offer, type, ends = {}) {
   return sums;
 }
 
+// Ask how much of a renewable grant must survive, keeping its entire first
+// payment. Reduce only later payments, preserving the annual cost cap even
+// when other grants already cover some years. Compare with the cheapest rival.
+export function renewalFloor(offers, rate) {
+  if (offers.length < 2) return null;
+  const base = ranking(offers, rate);
+  if (base.tie) return null;
+  const winner = offers[base.best], rival = offers[base.second];
+  const target = base.nets[base.second], costs = prices(winner, rate);
+  const options = [];
+  for (const grant of renewableAwards(winner).filter(couldEnd)) {
+    const until = paysFor(grant, costs.length);
+    if (until < 2 || !Number.isSafeInteger(grant.amount) || grant.amount <= 0) continue;
+    const fixed = received(winner, 'grant', { [grant.id]: 1 });
+    const net = amount => netFrom(costs, fixed.map((v, i) =>
+      i > 0 && i < until ? v + amount : v));
+    if (net(0) < target + SAME) continue; // even losing it cannot make this offer dearer
+    // Net is non-increasing in the renewal. Use the same tie rule as ranking().
+    let lo = 0, hi = grant.amount;
+    while (hi - lo > 1) {
+      const mid = lo + Math.floor((hi - lo) / 2);
+      if (target - net(mid) >= SAME) hi = mid;
+      else lo = mid;
+    }
+    const choices = [...new Set([hi - 1, hi, grant.amount])].map(amount => {
+      const total = net(amount), gap = target - total;
+      return { amount, total, gap, tie: Math.abs(gap) < SAME };
+    });
+    options.push({ winner, rival, grant, until, target, minimum: hi, choices });
+  }
+  // Show the award needing the smallest cut to change the decision.
+  return options.sort((a, b) => (a.grant.amount - a.minimum) - (b.grant.amount - b.minimum))[0] ?? null;
+}
+
 // One row per year: price, free money, money earned by working, and what is left to
 // pay or borrow. "net" is price minus free money, and it is what offers are ranked
 // by. Work-study is pay for a job and loans are debt, so neither makes an offer

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   RATES, yearly, totals, ranking, countScenarios, smallestFlips, combinedFlip, breakEven,
-  bands, states, renewableAwards, MAX_AWARDS,
+  renewalFloor, bands, states, renewableAwards, MAX_AWARDS,
 } from '../docs/js/core.js';
 import { exampleOffers } from '../docs/js/example.js';
 
@@ -12,6 +12,32 @@ import { exampleOffers } from '../docs/js/example.js';
 // Brackenford: 28,000 x 4.183627 = 117,141.56; grants 4 x 1,500 + 7,000 = 13,000; after  104,141.56
 const [quillon, brackenford] = exampleOffers();
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} is not ${b}`);
+
+test('a single renewal dollar changes the lower-cost degree without changing the offers', () => {
+  const offers = exampleOffers();
+  const { minimum, grant, choices } = renewalFloor(offers, 0.03);
+  assert.equal(grant.id, 'q-dean');
+  assert.equal(minimum, 3170);
+  assert.deepEqual(choices.map(c => c.amount), [3169, 3170, 5000]);
+  near(choices[0].gap, -1.81);
+  near(choices[1].gap, 1.19);
+  near(choices[2].total, 98650.37);
+  assert.deepEqual(offers, exampleOffers());
+});
+
+test('partial renewals respect the first year, the cap, shortened terms, ties and marked awards', () => {
+  const school = (tuition, lines = []) => ({ tuition, housing: 0, other: 0, lines });
+  const grant = { id: 'x', type: 'grant', amount: 150, upTo: 2, renews: true, couldEnd: true };
+  const first = school(100, [grant]), other = school(60);
+  const r = renewalFloor([first, other, school(90)], 0);
+  assert.equal(r.minimum, 61);
+  assert.equal(r.choices[0].tie, true);
+  assert.deepEqual(r.choices.map(c => c.total), [240, 239, 200]);
+  assert.equal(renewalFloor([first, school(50)], 0), null); // already tied
+  assert.equal(renewalFloor([first, school(80)], 0), null); // cannot lose
+  grant.couldEnd = false;
+  assert.equal(renewalFloor([first, other], 0), null);
+});
 
 test('year one: Brackenford looks $2,500 cheaper', () => {
   assert.equal(yearly(quillon, 0.03)[0].net, 22000);
